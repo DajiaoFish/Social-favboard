@@ -2,37 +2,37 @@
 
 [简体中文](README.md) | **English**
 
-**Control your saved videos on a 2D plane** — bring your favorites from Douyin (likes / collections), Bilibili favorites folders and Xiaohongshu (collected / liked) into an Obsidian Canvas board in bulk, each item carrying its cover, title, author, duration and original link. Move them, sort them, group them the way you'd arrange photos on a desk, and build your own mind map out of videos.
+**Control your saved videos on a 2D plane** — bulk-import your favorites from Douyin (likes / collections), Bilibili favorites folders and Xiaohongshu (collected / liked) onto an Obsidian Canvas board, each item becoming a card that carries its cover, title, author, duration and original link. Reposition, categorize and group them the way you would arrange physical photos on a desk, then assemble them into a video mind map.
 
-No copying and pasting links one at a time — the favorites list is read off the page automatically, just scroll down it, and every item turns into a visual card: cover plus text.
+**No manual link-by-link copying.** The favorites list is captured directly from the page as you scroll, and every entry is rendered as a visual card — cover plus metadata.
 
-What lands on the board is **cover cards**, not a row of links. Position and connections are yours to decide — two videos that look unrelated can still be linked, and the more you connect, the more it turns into a web.
+The board holds **cover cards**, not a list of URLs. Position and connections are entirely yours: any two videos can be linked regardless of topic, and each connection extends the network.
 
-It doesn't transcribe videos. **The wall of covers is the content** — the picture brings back why you saved it, faster than reading a list of titles. Which is why I'd rather not call it a knowledge base. It's an inspiration wall, a board of raw material.
+**No transcription.** The wall of covers is the content itself — an image recalls why you saved it faster than a title ever will. That is why I avoid calling this a knowledge base: it is an inspiration wall, a board of raw material.
 
-If you'd rather not sort anything yourself: the plugin groups cards by keyword, and an optional Skill hands semantic layout to an AI agent (both optional — see "Classification" and "Skill" below).
+If you would rather not sort anything by hand, the plugin groups cards by keyword rule, and an optional Skill delegates semantic layout to an AI agent (both optional — see "Classification" and "Skill" below).
 
 **How it compares to a video-to-text knowledge base**
 
 |  | A typical video-to-text knowledge base | Social Favboard board |
 | --- | --- | --- |
-| What gets stored | The transcript | A card: cover + text info |
-| Finding something | Read titles, search keywords | One look at the picture |
-| Sorting | Folders and tags | Drag it where it belongs / AI keyword grouping |
-| Browsing | Top to bottom, one by one | A flat plane — any two cards can be connected |
-| Opening it again next month | Usually not | A whole wall in view; one glance and something comes back |
+| What gets stored | The transcript | A card: cover + text metadata |
+| Retrieval | Read titles, search keywords | Recognize the image at a glance |
+| Organization | Folders and tags | Place it where it belongs / AI keyword grouping |
+| Browsing | Linear, top to bottom | A 2D plane — any two cards can be linked |
+| Return visit a month later | Rarely | The whole wall in view; one glance restores the context |
 
-**What you actually get**
+**What you get**
 
 | | |
 | --- | --- |
 | **Platforms** | Douyin (likes / collections), Bilibili favorites folders, Xiaohongshu (collected / liked) |
-| **On each card** | Cover, title, author, duration, date saved, original link — click to jump back |
-| **Click a card** | Plays the original video. Nothing is downloaded, no local storage used |
-| **How it sorts** | Drag by hand, drop into keyword frames, or let an AI agent arrange by meaning |
-| **Where the data goes** | Only between your browser and Obsidian. The extension sends no requests to the platforms |
+| **Card contents** | Cover, title, author, duration, capture date, original link — one click returns to the source |
+| **On click** | Opens the original video. No media is downloaded, no local storage consumed |
+| **Organization** | Manual placement, keyword frames, or AI-driven semantic layout |
+| **Data path** | Browser to local Obsidian only; the extension issues no requests to any platform |
 
-Install the plugin → install the browser extension → open your favorites page and scroll. Full steps in [Installation](#installation).
+Install the plugin, install the browser extension, then open your favorites page and scroll. Detailed steps: [Installation](#installation).
 
 <p align="center">
   <img src="docs/architecture.svg" alt="How it works" width="100%">
@@ -40,25 +40,25 @@ Install the plugin → install the browser extension → open your favorites pag
 
 ## Real-world results
 
-**Keyword auto-classification** — cards land straight into their group frames, which grow taller as needed:
+**Keyword auto-classification** — cards drop directly into their group frames, which expand in height as needed:
 
 <p align="center">
   <img src="docs/preview.png" alt="Keyword auto-grouping" width="100%">
 </p>
 
-**Volume** — hundreds of cards filling the board with zero overlaps:
+**Volume** — hundreds of cards across the board, zero overlaps:
 
 <p align="center">
   <img src="docs/preview-2.jpg" alt="Board filled with cards" width="100%">
 </p>
 
-**Manual mode stays tidy too** — loose cards connected around a topic; dragging and linking are all yours:
+**Manual mode stays orderly** — loose cards linked around a topic; placement and connections remain under your control:
 
 <p align="center">
   <img src="docs/preview-3.png" alt="Manual linked layout" width="100%">
 </p>
 
-**The same board doubles as an inspiration moodboard** — screenshots, articles and app references mixed together:
+**The same board doubles as a moodboard** — screenshots, articles and app references side by side:
 
 <p align="center">
   <img src="docs/preview-4.png" alt="Moodboard usage" width="100%">
