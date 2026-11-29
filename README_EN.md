@@ -2,9 +2,11 @@
 
 [简体中文](README.md) | **English**
 
-**It reads the favorites list straight off the platform's own web page** — Douyin (likes / collections), Bilibili favorites folders, Xiaohongshu (collected / liked) — and imports cover, title, author, duration and original link in bulk onto an Obsidian Canvas board. No copying links one at a time: open your favorites page and keep scrolling.
+**Your saved videos, on a flat plane you control** — bring your favorites from Douyin (likes / collections), Bilibili favorites folders and Xiaohongshu (collected / liked) into an Obsidian Canvas board in bulk, each item carrying its cover, title, author, duration and original link. Move them, sort them, group them the way you'd arrange photos on a desk, and build your own mind map out of videos.
 
-What lands on the board is **cover cards**, not a row of links. Drag them around, sort them, group them the way you'd arrange photos on a desk — or draw a line between two videos that look unrelated. Position and connections become your own idea map: mind maps, moodboards, whatever the wall turns into.
+No copying and pasting links one at a time — the favorites list is read off the page automatically, just scroll down it, and every item turns into a visual card: cover plus text.
+
+What lands on the board is **cover cards**, not a row of links. Position and connections are yours to decide — two videos that look unrelated can still be linked, and the more you connect, the more it turns into a web.
 
 It doesn't transcribe videos. **The wall of covers is the content** — the picture brings back why you saved it, faster than reading a list of titles. Which is why I'd rather not call it a knowledge base. It's an inspiration wall, a board of raw material.
 
