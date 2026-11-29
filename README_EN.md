@@ -2,7 +2,7 @@
 
 [简体中文](README.md) | **English**
 
-**Your saved videos, on a flat plane you control** — bring your favorites from Douyin (likes / collections), Bilibili favorites folders and Xiaohongshu (collected / liked) into an Obsidian Canvas board in bulk, each item carrying its cover, title, author, duration and original link. Move them, sort them, group them the way you'd arrange photos on a desk, and build your own mind map out of videos.
+**Control your saved videos on a 2D plane** — bring your favorites from Douyin (likes / collections), Bilibili favorites folders and Xiaohongshu (collected / liked) into an Obsidian Canvas board in bulk, each item carrying its cover, title, author, duration and original link. Move them, sort them, group them the way you'd arrange photos on a desk, and build your own mind map out of videos.
 
 No copying and pasting links one at a time — the favorites list is read off the page automatically, just scroll down it, and every item turns into a visual card: cover plus text.
 
