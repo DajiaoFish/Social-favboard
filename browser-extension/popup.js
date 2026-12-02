@@ -42,7 +42,9 @@ async function refresh() {
     $('statusText').textContent = res.connected
       ? '已连接 Obsidian 插件'
       : '未连接，请先启用 Obsidian 插件';
-    $('pending').textContent = res.pending || 0;
+    const pending = res.pending || 0;
+    $('pending').textContent = pending;
+    $('flush').disabled = pending === 0;
     $('port').textContent = res.port ? '127.0.0.1:' + res.port : '—';
   });
 
@@ -71,16 +73,20 @@ async function refresh() {
 }
 
 $('flush').addEventListener('click', () => {
+  if ($('flush').disabled) return;
   setMsg('发送中…');
   chrome.runtime.sendMessage({ type: 'sfb-flush' }, (res) => {
     if (chrome.runtime.lastError || !res) {
       setMsg('发送失败', true);
+      refresh();
       return;
     }
-    if (res.ok) {
-      setMsg(`已发送 ${res.sent} 条，剩余 ${res.total} 条`);
-    } else {
+    if (!res.ok) {
       setMsg(res.error || '发送失败', true);
+    } else if (!res.sent && !res.total) {
+      setMsg('暂存里没有内容，无需重试');
+    } else {
+      setMsg(`已送达 ${res.sent} 条，暂存剩 ${res.total} 条。写入白板请在插件面板操作`);
     }
     refresh();
   });
