@@ -123,6 +123,20 @@
     return false;
   }
 
+  /* 上报「又抓到几条」：弹窗里的数字靠这个跳动。
+     只报真正新进 pending 的条数，接口与 DOM 重复命中不重复计。 */
+  function bump(n) {
+    if (!n) return;
+    try {
+      chrome.runtime.sendMessage({ type: 'sfb-tally', n: n }, function () {
+        /* 后台没起来时会报 lastError，读一下消掉，免得控制台刷红字 */
+        void chrome.runtime.lastError;
+      });
+    } catch (e) {
+      /* 扩展上下文失效，忽略 */
+    }
+  }
+
   /* 给还没 token 的待发送条目补上（来自接口数据的那份） */
   function applyTokens() {
     let changed = false;
@@ -273,7 +287,10 @@
     if (!items.length) return;
     let n = 0;
     for (const it of items) if (add(it)) n++;
-    if (n) scheduleFlush();
+    if (n) {
+      bump(n);
+      scheduleFlush();
+    }
   });
 
   /* =======================================================
@@ -415,7 +432,10 @@
     scanTimer = setTimeout(function () {
       scanTimer = null;
       const n = scanDom();
-      if (n) scheduleFlush();
+      if (n) {
+        bump(n);
+        scheduleFlush();
+      }
     }, 900);
   }
 

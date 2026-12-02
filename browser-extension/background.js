@@ -51,6 +51,40 @@ async function loadPending() {
   return Array.isArray(st.sfbPending) ? st.sfbPending : [];
 }
 
+/* ---------- 本次已抓取条数（弹窗里实时跳动的那个数字） ----------
+ * 存本地存储而不是内存：MV3 的后台会被浏览器随时回收，内存计数会归零。
+ * 按日期记账，跨天自动从 0 开始。 */
+function todayKey() {
+  const d = new Date();
+  return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+}
+
+let tallyQueue = Promise.resolve();
+
+async function doBumpTally(n) {
+  const key = todayKey();
+  const st = await chrome.storage.local.get({ sfbTally: { date: '', n: 0 } });
+  let t = st.sfbTally;
+  if (!t || typeof t !== 'object' || t.date !== key) t = { date: key, n: 0 };
+  t.n = (t.n || 0) + n;
+  await chrome.storage.local.set({ sfbTally: t });
+  return t.n;
+}
+
+/* 多个标签页同时上报时要串行写，否则读-改-写会互相覆盖，数字越抓越少 */
+function bumpTally(n) {
+  tallyQueue = tallyQueue.then(() => doBumpTally(n)).catch(() => {});
+  return tallyQueue;
+}
+
+async function readTally() {
+  const key = todayKey();
+  const st = await chrome.storage.local.get({ sfbTally: { date: '', n: 0 } });
+  const t = st.sfbTally;
+  if (!t || t.date !== key) return 0;
+  return t.n || 0;
+}
+
 async function savePending(arr) {
   await chrome.storage.local.set({ sfbPending: arr.slice(-5000) });
 }
@@ -189,11 +223,23 @@ chrome.runtime.onMessage.addListener(function (msg, sender, sendResponse) {
     return true;
   }
 
+  if (msg.type === 'sfb-tally') {
+    const n = Number(msg.n) || 0;
+    if (n > 0) {
+      bumpTally(n);
+      sendResponse({ ok: true });
+    } else {
+      sendResponse({ ok: false });
+    }
+    return;
+  }
+
   if (msg.type === 'sfb-status') {
     (async function () {
       const b = await getBridge(false);
       const pending = await loadPending();
-      sendResponse({ connected: !!b, port: b ? b.port : null, pending: pending.length });
+      const tally = await readTally();
+      sendResponse({ connected: !!b, port: b ? b.port : null, pending: pending.length, tally: tally });
     })();
     return true;
   }

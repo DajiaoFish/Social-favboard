@@ -44,6 +44,7 @@ async function refresh() {
       : '未连接，请先启用 Obsidian 插件';
     const pending = res.pending || 0;
     $('pending').textContent = pending;
+    $('tally').textContent = res.tally || 0;
     $('flush').disabled = pending === 0;
     $('port').textContent = res.port ? '127.0.0.1:' + res.port : '—';
   });
@@ -98,6 +99,25 @@ $('clear').addEventListener('click', () => {
     refresh();
   });
 });
+
+/* 数字要「及时」：抓取一发生就更新，不等下一次轮询 */
+try {
+  chrome.storage.onChanged.addListener((ch, area) => {
+    if (area !== 'local' || !ch) return;
+    if (ch.sfbTally) {
+      const t = ch.sfbTally.newValue || {};
+      $('tally').textContent = t.n || 0;
+    }
+    if (ch.sfbPending) {
+      const arr = ch.sfbPending.newValue;
+      const n = Array.isArray(arr) ? arr.length : 0;
+      $('pending').textContent = n;
+      $('flush').disabled = n === 0;
+    }
+  });
+} catch (e) {
+  /* 旧内核没有 onChanged，靠 1.5s 轮询兜底 */
+}
 
 refresh();
 setInterval(refresh, 1500);
