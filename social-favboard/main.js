@@ -99,6 +99,8 @@ const DEFAULT_SETTINGS = {
   /* 「其他」分组（没命中任何关键词的卡片）的颜色 */
   otherGroupColor: '5',
   targetCanvas: '',
+  /* 分类类型文件（库内相对路径，可留空）。只是可选的展示内容，不参与采集与写入 */
+  conceptFile: '分类类型-灵感体系.md',
   /* Skill 生成的白板文件（绝对路径），供“从 Skill 输出文件导入白板”命令使用 */
   importSource: '',
   /* 自动监控 Skill 输出文件，变化后自动写入默认白板 */
@@ -1485,18 +1487,83 @@ class VccSettingTab extends PluginSettingTab {
   }
 
   renderConcepts(containerEl) {
-    if (!this.plugin.conceptText && !this.conceptLoading) {
-      this.conceptLoading = true;
-      this.plugin.loadConceptText().then(() => {
-        this.conceptLoading = false;
-        this.display();
+    containerEl.createEl('h3', { text: T('分类类型', 'Classification types') });
+
+    /* 路径是设置项，不是写死的约定。这一节纯展示：
+       留空 → 不显示；文件不存在 → 一句提示 + 创建按钮。
+       任何情况下都不在这里 self.display()，避免无限重建。 */
+    new Setting(containerEl)
+      .setName(T('分类类型文件', 'Classification file'))
+      .setDesc(
+        T(
+          '可选，填笔记库内的相对路径。留空则这一节不显示；文件不存在也不影响采集和写入白板。',
+          'Optional, a vault-relative path. Leave empty to hide this section; a missing file never blocks collecting or writing to the board.'
+        )
+      )
+      .addText((t) =>
+        t
+          .setPlaceholder('分类类型-灵感体系.md')
+          .setValue(String(this.plugin.settings.conceptFile || ''))
+          .onChange(async (v) => {
+            this.plugin.settings.conceptFile = v.trim();
+            await this.plugin.saveSettings();
+          })
+      )
+      .addButton((b) =>
+        b.setButtonText(T('读取', 'Reload')).onClick(async () => {
+          await this.plugin.loadConceptText();
+          this.display();
+        })
+      );
+
+    const file = String(this.plugin.settings.conceptFile || '').trim();
+
+    if (!file) {
+      containerEl.createEl('p', {
+        cls: 'setting-item-description',
+        text: T(
+          '没有指定文件，这一节只显示到这里。采集、写入白板、交给 Skill 分类都不受影响。',
+          'No file configured, so this section ends here. Collecting, writing to the board and Skill-based sorting are unaffected.'
+        ),
       });
       return;
     }
-    containerEl.createEl('h3', { text: T('分类类型', 'Classification types') });
+
+    if (!this.plugin.conceptText) {
+      containerEl.createEl('p', {
+        cls: 'setting-item-description',
+        text: T(
+          `笔记库里没有「${file}」，或者它是空的。这一节暂时是空的，不影响采集和写入白板。`,
+          `"${file}" does not exist in this vault, or it is empty. This section stays empty; collecting and writing to the board still work.`
+        ),
+      });
+      const mk = containerEl.createEl('button', {
+        cls: 'sfb-add-topic',
+        text: T('创建这个文件', 'Create this file'),
+      });
+      mk.addEventListener('click', async () => {
+        mk.disabled = true;
+        try {
+          const dir = file.includes('/') ? file.slice(0, file.lastIndexOf('/')) : '';
+          if (dir) await this.plugin.app.vault.adapter.mkdir(dir).catch(() => {});
+          await this.plugin.app.vault.adapter.write(file, '# 分类类型-灵感体系\n');
+          await this.plugin.loadConceptText();
+          new Notice(T('已创建 ' + file, 'Created ' + file));
+          this.display();
+        } catch (e) {
+          mk.disabled = false;
+          new Notice(T('创建失败：' + (e && e.message ? e.message : e), 'Create failed: ' + (e && e.message ? e.message : e)));
+        }
+      });
+      return;
+    }
+
     containerEl.createEl('p', {
       cls: 'setting-item-description',
-      text: T('体 / 面来自「分类类型-灵感体系.md」。点体名展开或收起它下面的面。', 'Bodies and facets come from 分类类型-灵感体系.md. Click a body name to expand or collapse its facets.'),
+      text: T(
+        `体 / 面来自「${file}」。点体名展开或收起它下面的面。`,
+        `Bodies and facets come from "${file}". Click a body name to expand or collapse its facets.`
+      ),
     });
     const box = containerEl.createDiv();
     const entities = [];
@@ -1546,7 +1613,7 @@ class VccSettingTab extends PluginSettingTab {
           }
           let t = '';
           try {
-            t = await this.plugin.app.vault.adapter.read('分类类型-灵感体系.md');
+            t = await this.plugin.app.vault.adapter.read(file);
           } catch (err) {
             /* ignore */
           }
@@ -1561,7 +1628,7 @@ class VccSettingTab extends PluginSettingTab {
             }
           }
           lines.splice(end, 0, `- 面：${name}`);
-          await this.plugin.app.vault.adapter.write('分类类型-灵感体系.md', lines.join('\n'));
+          await this.plugin.app.vault.adapter.write(file, lines.join('\n'));
           await this.plugin.loadConceptText();
           this.display();
         };
@@ -1593,12 +1660,12 @@ class VccSettingTab extends PluginSettingTab {
         }
         let t = '';
         try {
-          t = await this.plugin.app.vault.adapter.read('分类类型-灵感体系.md');
+          t = await this.plugin.app.vault.adapter.read(file);
         } catch (err) {
           /* ignore */
         }
         if (!t.trim()) t = '# 分类类型-灵感体系\n';
-        await this.plugin.app.vault.adapter.write('分类类型-灵感体系.md', t.trimEnd() + `\n\n## 体：${name}\n`);
+        await this.plugin.app.vault.adapter.write(file, t.trimEnd() + `\n\n## 体：${name}\n`);
         await this.plugin.loadConceptText();
         this.display();
       };
@@ -1809,100 +1876,17 @@ module.exports = class VideoCardCollector extends Plugin {
 
 
   async loadConceptText() {
+    const rel = String((this.settings && this.settings.conceptFile) || '').trim();
+    if (!rel) {
+      this.conceptText = '';
+      return;
+    }
     try {
-      const f = this.app.vault.getAbstractFileByPath('分类类型-灵感体系.md');
+      const f = this.app.vault.getAbstractFileByPath(rel);
       this.conceptText = f ? await this.app.vault.read(f) : '';
     } catch (e) {
       this.conceptText = '';
     }
-  }
-
-  renderConcepts(containerEl) {
-    containerEl.createEl('h3', { text: T('分类类型', 'Classification types') });
-    containerEl.createEl('p', {
-      cls: 'setting-item-description',
-      text: '点体名展开或收起它下面的面。',
-    });
-    const box = containerEl.createDiv();
-    const entities = [];
-    let cur = null;
-    for (const line of String(this.conceptText || '').split('\n')) {
-      const m1 = line.match(/^##\s*体[:：]\s*(.+)$/);
-      if (m1) {
-        cur = { name: m1[1].trim(), facets: [] };
-        entities.push(cur);
-        continue;
-      }
-      const m2 = line.match(/^-\s*面[:：]\s*(.+)$/);
-      if (m2 && cur) cur.facets.push(m2[1].trim());
-    }
-    for (const e of entities) {
-      const head = box.createDiv();
-      head.style.cursor = 'pointer';
-      head.style.fontWeight = '600';
-      head.setText(T(`▸ ${e.name}（${e.facets.length} 个面）`, `▸ ${e.name} (${e.facets.length} facets)`));
-      const body = box.createDiv();
-      body.style.display = 'none';
-      body.style.paddingLeft = '16px';
-      for (const f of e.facets) body.createDiv({ text: '· ' + f });
-      head.addEventListener('click', () => {
-        const opened = body.style.display !== 'none';
-        body.style.display = opened ? 'none' : 'block';
-        head.setText(
-          T(
-            `${opened ? '▸' : '▾'} ${e.name}（${e.facets.length} 个面）`,
-            `${opened ? '▸' : '▾'} ${e.name} (${e.facets.length} facets)`
-          )
-        );
-      });
-      const fi = body.createEl('input', { cls: 'sfb-input', attr: { placeholder: '新面名称' } });
-      fi.style.width = '100%';
-      const fb = body.createEl('button', { cls: 'sfb-add-topic', text: T('+ 添加面', '+ Add facet') });
-      fb.addEventListener('click', async () => {
-        const name = fi.value.trim();
-        if (!name) return;
-        let t = '';
-        try {
-          t = await this.app.vault.adapter.read('分类类型-灵感体系.md');
-        } catch (err) {
-          /* ignore */
-        }
-        const lines = String(t).split('\n');
-        const idx = lines.findIndex((l) => l.trim() === `## 体：${e.name}`);
-        if (idx < 0) return;
-        let end = lines.length;
-        for (let i = idx + 1; i < lines.length; i++) {
-          if (/^##\s*体[:：]/.test(lines[i])) {
-            end = i;
-            break;
-          }
-        }
-        lines.splice(end, 0, `- 面：${name}`);
-        await this.app.vault.adapter.write('分类类型-灵感体系.md', lines.join('\n'));
-        await this.loadConceptText();
-        this.display();
-      });
-    }
-    if (!entities.length) {
-      box.createEl('p', { cls: 'setting-item-description', text: T('还没有体。', 'No bodies yet.') });
-    }
-    const input = box.createEl('input', { cls: 'sfb-input', attr: { placeholder: '新体名称' } });
-    input.style.width = '100%';
-    const btn = box.createEl('button', { cls: 'sfb-add-topic', text: T('+ 添加体', '+ Add body') });
-    btn.addEventListener('click', async () => {
-      const name = input.value.trim();
-      if (!name) return;
-      let t = '';
-      try {
-        t = await this.app.vault.adapter.read('分类类型-灵感体系.md');
-      } catch (err) {
-        /* ignore */
-      }
-      if (!t.trim()) t = '# 分类类型-灵感体系\n';
-      await this.app.vault.adapter.write('分类类型-灵感体系.md', t.trimEnd() + `\n\n## 体：${name}\n`);
-      await this.loadConceptText();
-      this.display();
-    });
   }
 
   async importSkillCanvas() {
