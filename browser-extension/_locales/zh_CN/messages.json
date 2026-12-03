@@ -1,10 +1,68 @@
 {
-  "extensionName": {
-    "message": "Social Favboard 收藏板",
-    "description": "扩展在浏览器与商店中文页显示的名称。"
-  },
+  "extensionName": { "message": "Social Favboard 收藏板" },
   "extensionDescription": {
-    "message": "在你自己的浏览器里读取抖音 / B站 / 小红书的喜欢与收藏，发送给 Obsidian 插件整理成白板。不额外请求任何平台接口。",
-    "description": "简短描述，商店建议 132 字符以内。"
-  }
+    "message": "在你自己的浏览器里读取抖音 / B站 / 小红书的喜欢与收藏，发送给 Obsidian 插件整理成白板。不额外请求任何平台接口。"
+  },
+
+  "statusChecking": { "message": "正在检查 Obsidian…" },
+  "statusUnknown": { "message": "无法读取状态" },
+  "statusConnected": { "message": "已连接 Obsidian 插件" },
+  "statusDisconnected": { "message": "未连接，请先启用 Obsidian 插件" },
+
+  "btnPause": { "message": "暂停收集" },
+  "btnResume": { "message": "恢复收集" },
+  "hintCollecting": { "message": "正在收集，滚动页面时自动抓取" },
+  "hintPaused": { "message": "已暂停，不扫描、不抓取、不发送" },
+
+  "labelTally": { "message": "本次已抓取" },
+  "labelPending": { "message": "暂存待发送" },
+  "labelPort": { "message": "本地端口" },
+  "labelLastUrl": { "message": "最近一条可用链接" },
+  "labelVersion": { "message": "版本" },
+
+  "btnRetry": { "message": "重试发送滞留内容" },
+  "btnClear": { "message": "清空暂存" },
+  "hintFlush": {
+    "message": "这里只负责把滞留内容再发给 Obsidian 插件，不写卡片。写入白板由插件的「新采集的视频自动写入白板」或面板上的「立即写入」决定。"
+  },
+  "hintUsage": {
+    "message": "打开抖音 / B站 / 小红书的收藏或喜欢页，正常往下滚动，内容会自动收集。"
+  },
+
+  "msgPaused": { "message": "已暂停，所有标签页立即停止抓取" },
+  "msgResumed": { "message": "已恢复收集" },
+  "msgSending": { "message": "发送中…" },
+  "msgSendFailed": { "message": "发送失败" },
+  "msgNothingToRetry": { "message": "暂存里没有内容，无需重试" },
+  "msgCleared": { "message": "已清空暂存" },
+  "msgSent": {
+    "message": "已送达 $COUNT$ 条，暂存剩 $LEFT$ 条。写入白板请在插件面板操作",
+    "placeholders": {
+      "count": { "content": "$1" },
+      "left": { "content": "$2" }
+    }
+  },
+
+  "lastXhsOk": { "message": "小红书 · 带 token ✓" },
+  "lastXhsNoToken": { "message": "小红书 · 缺 token ✗" },
+  "lastDouyinOk": { "message": "抖音 · 正常" },
+  "lastBiliOk": { "message": "B站 · 正常" },
+
+  "errNoPlugin": { "message": "没找到 Obsidian 插件，请确认插件已启用" },
+  "errBadToken": { "message": "配对令牌不匹配，请重新打开 Obsidian 插件" },
+  "errHttp": {
+    "message": "插件返回 HTTP $STATUS$",
+    "placeholders": {
+      "status": { "content": "$1" }
+    }
+  },
+
+  "badgePaused": { "message": "Social Favboard · 已暂停" },
+  "badgePending": {
+    "message": "Social Favboard · 还有 $COUNT$ 条待发送",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "badgeActive": { "message": "Social Favboard · 正在收集" }
 }

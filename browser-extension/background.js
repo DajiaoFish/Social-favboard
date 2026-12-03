@@ -8,6 +8,15 @@
 const PORT_RANGE = [27123, 27124, 27125, 27126, 27127, 27128];
 const APP_TAG = 'social-favboard';
 
+/* 界面文案统一取自 _locales，跟随浏览器语言 */
+const t = (key, args) => {
+  try {
+    return chrome.i18n.getMessage(key, args) || key;
+  } catch (e) {
+    return key;
+  }
+};
+
 let bridgeCache = null;
 
 async function getBridge(force) {
@@ -91,7 +100,7 @@ async function savePending(arr) {
 
 async function postItems(items) {
   const b = await getBridge(false);
-  if (!b) throw new Error('没找到 Obsidian 插件，请确认插件已启用');
+  if (!b) throw new Error(t('errNoPlugin'));
 
   const res = await fetch(`http://127.0.0.1:${b.port}/collect`, {
     method: 'POST',
@@ -105,9 +114,9 @@ async function postItems(items) {
   if (res.status === 401) {
     bridgeCache = null;
     await chrome.storage.local.remove(['sfbPort', 'sfbToken']);
-    throw new Error('配对令牌不匹配，请重新打开 Obsidian 插件');
+    throw new Error(t('errBadToken'));
   }
-  if (!res.ok) throw new Error('插件返回 HTTP ' + res.status);
+  if (!res.ok) throw new Error(t('errHttp', [String(res.status)]));
 
   return await res.json();
 }
@@ -177,13 +186,13 @@ async function updateBadge(paused, count) {
 
     if (paused) {
       await chrome.action.setBadgeBackgroundColor({ color: '#b4b2a9' });
-      await chrome.action.setTitle({ title: 'Social Favboard · 已暂停' });
+      await chrome.action.setTitle({ title: t('badgePaused') });
     } else if (count > 0) {
       await chrome.action.setBadgeBackgroundColor({ color: '#e08a3c' });
-      await chrome.action.setTitle({ title: `Social Favboard · 还有 ${count} 条待发送` });
+      await chrome.action.setTitle({ title: t('badgePending', [String(count)]) });
     } else {
       await chrome.action.setBadgeBackgroundColor({ color: '#4a8f5b' });
-      await chrome.action.setTitle({ title: 'Social Favboard · 正在收集' });
+      await chrome.action.setTitle({ title: t('badgeActive') });
     }
   } catch (e) {
     /* 旧版浏览器可能不支持，不影响主流程 */

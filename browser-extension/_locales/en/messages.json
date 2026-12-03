@@ -1,10 +1,68 @@
 {
-  "extensionName": {
-    "message": "Social Favboard",
-    "description": "Extension name shown in the browser and in the store listing."
-  },
+  "extensionName": { "message": "Social Favboard" },
   "extensionDescription": {
-    "message": "Reads your Douyin, Bilibili and Xiaohongshu saves and hands them to an Obsidian plugin as cards. No extra requests.",
-    "description": "Short description. Keep it under 132 characters."
-  }
+    "message": "Reads your Douyin, Bilibili and Xiaohongshu saves and hands them to an Obsidian plugin as cards. No extra requests."
+  },
+
+  "statusChecking": { "message": "Checking Obsidian…" },
+  "statusUnknown": { "message": "Cannot read status" },
+  "statusConnected": { "message": "Connected to the Obsidian plugin" },
+  "statusDisconnected": { "message": "Not connected — enable the Obsidian plugin first" },
+
+  "btnPause": { "message": "Pause collection" },
+  "btnResume": { "message": "Resume collection" },
+  "hintCollecting": { "message": "Collecting — pages are scanned as you scroll" },
+  "hintPaused": { "message": "Paused — no scanning, no collecting, no sending" },
+
+  "labelTally": { "message": "Collected this session" },
+  "labelPending": { "message": "Queued to send" },
+  "labelPort": { "message": "Local port" },
+  "labelLastUrl": { "message": "Latest usable link" },
+  "labelVersion": { "message": "Version" },
+
+  "btnRetry": { "message": "Retry queued items" },
+  "btnClear": { "message": "Clear queue" },
+  "hintFlush": {
+    "message": "This only re-sends stuck items to the Obsidian plugin; it does not create cards. Writing to the canvas is controlled by the plugin's auto-write setting or its Write now button."
+  },
+  "hintUsage": {
+    "message": "Open your Liked or Saved page on Douyin, Bilibili or Xiaohongshu and scroll normally — items are collected automatically."
+  },
+
+  "msgPaused": { "message": "Paused — all tabs stopped collecting" },
+  "msgResumed": { "message": "Collection resumed" },
+  "msgSending": { "message": "Sending…" },
+  "msgSendFailed": { "message": "Send failed" },
+  "msgNothingToRetry": { "message": "Nothing queued — no need to retry" },
+  "msgCleared": { "message": "Queue cleared" },
+  "msgSent": {
+    "message": "Delivered $COUNT$, $LEFT$ left. Write to canvas from the plugin panel.",
+    "placeholders": {
+      "count": { "content": "$1" },
+      "left": { "content": "$2" }
+    }
+  },
+
+  "lastXhsOk": { "message": "Xiaohongshu · token present ✓" },
+  "lastXhsNoToken": { "message": "Xiaohongshu · token missing ✗" },
+  "lastDouyinOk": { "message": "Douyin · OK" },
+  "lastBiliOk": { "message": "Bilibili · OK" },
+
+  "errNoPlugin": { "message": "Obsidian plugin not found — make sure it is enabled" },
+  "errBadToken": { "message": "Pairing token mismatch — reopen the Obsidian plugin" },
+  "errHttp": {
+    "message": "Plugin returned HTTP $STATUS$",
+    "placeholders": {
+      "status": { "content": "$1" }
+    }
+  },
+
+  "badgePaused": { "message": "Social Favboard · paused" },
+  "badgePending": {
+    "message": "Social Favboard · $COUNT$ waiting to send",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "badgeActive": { "message": "Social Favboard · collecting" }
 }

@@ -1,5 +1,33 @@
 const $ = (id) => document.getElementById(id);
 
+/* 所有界面文字取自 _locales，跟随浏览器 UI 语言。
+   浏览器是中文就显示中文，英文就显示英文，无需自己判断。 */
+function t(key, args) {
+  try {
+    const m = chrome.i18n.getMessage(key, args);
+    if (m) return m;
+  } catch (e) {
+    /* 上下文失效时忽略 */
+  }
+  return key;
+}
+
+function localize() {
+  try {
+    const lang = chrome.i18n.getUILanguage();
+    if (lang) document.documentElement.lang = lang;
+  } catch (e) {
+    /* ignore */
+  }
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const key = el.getAttribute('data-i18n');
+    const m = t(key);
+    if (m && m !== key) el.textContent = m;
+  });
+}
+
+localize();
+
 let paused = false;
 
 function setMsg(text, isErr) {
@@ -10,11 +38,9 @@ function setMsg(text, isErr) {
 
 function renderPower() {
   const b = $('toggle');
-  b.textContent = paused ? '恢复收集' : '暂停收集';
+  b.textContent = paused ? t('btnResume') : t('btnPause');
   b.className = 'power' + (paused ? ' paused' : '');
-  $('powerHint').textContent = paused
-    ? '已暂停，不扫描、不抓取、不发送'
-    : '正在收集，滚动页面时自动抓取';
+  $('powerHint').textContent = paused ? t('hintPaused') : t('hintCollecting');
 }
 
 chrome.storage.local.get({ sfbPaused: false }, (v) => {
@@ -27,21 +53,21 @@ $('toggle').addEventListener('click', () => {
   renderPower();
   chrome.storage.local.set({ sfbPaused: paused }, () => {
     chrome.runtime.sendMessage({ type: 'sfb-badge', paused: paused });
-    setMsg(paused ? '已暂停，所有标签页立即停止抓取' : '已恢复收集');
+    setMsg(paused ? t('msgPaused') : t('msgResumed'));
   });
 });
 
 async function refresh() {
   chrome.runtime.sendMessage({ type: 'sfb-status' }, (res) => {
     if (chrome.runtime.lastError || !res) {
-      $('statusText').textContent = '无法读取状态';
+      $('statusText').textContent = t('statusUnknown');
       return;
     }
     const dot = $('dot');
     dot.className = 'dot ' + (res.connected ? 'on' : 'off');
     $('statusText').textContent = res.connected
-      ? '已连接 Obsidian 插件'
-      : '未连接，请先启用 Obsidian 插件';
+      ? t('statusConnected')
+      : t('statusDisconnected');
     const pending = res.pending || 0;
     $('pending').textContent = pending;
     $('tally').textContent = res.tally || 0;
@@ -61,11 +87,11 @@ async function refresh() {
       return;
     }
     if (/xiaohongshu\.com/.test(raw)) {
-      el.textContent = /xsec_token=/.test(raw) ? '小红书 · 带 token ✓' : '小红书 · 缺 token ✗';
+      el.textContent = /xsec_token=/.test(raw) ? t('lastXhsOk') : t('lastXhsNoToken');
     } else if (/douyin\.com/.test(raw)) {
-      el.textContent = '抖音 · 正常';
+      el.textContent = t('lastDouyinOk');
     } else if (/bilibili\.com/.test(raw)) {
-      el.textContent = 'B站 · 正常';
+      el.textContent = t('lastBiliOk');
     } else {
       el.textContent = raw.slice(0, 40);
     }
@@ -75,19 +101,19 @@ async function refresh() {
 
 $('flush').addEventListener('click', () => {
   if ($('flush').disabled) return;
-  setMsg('发送中…');
+  setMsg(t('msgSending'));
   chrome.runtime.sendMessage({ type: 'sfb-flush' }, (res) => {
     if (chrome.runtime.lastError || !res) {
-      setMsg('发送失败', true);
+      setMsg(t('msgSendFailed'), true);
       refresh();
       return;
     }
     if (!res.ok) {
-      setMsg(res.error || '发送失败', true);
+      setMsg(res.error || t('msgSendFailed'), true);
     } else if (!res.sent && !res.total) {
-      setMsg('暂存里没有内容，无需重试');
+      setMsg(t('msgNothingToRetry'));
     } else {
-      setMsg(`已送达 ${res.sent} 条，暂存剩 ${res.total} 条。写入白板请在插件面板操作`);
+      setMsg(t('msgSent', [String(res.sent), String(res.total)]));
     }
     refresh();
   });
@@ -95,7 +121,7 @@ $('flush').addEventListener('click', () => {
 
 $('clear').addEventListener('click', () => {
   chrome.runtime.sendMessage({ type: 'sfb-clear' }, () => {
-    setMsg('已清空暂存');
+    setMsg(t('msgCleared'));
     refresh();
   });
 });
@@ -105,8 +131,8 @@ try {
   chrome.storage.onChanged.addListener((ch, area) => {
     if (area !== 'local' || !ch) return;
     if (ch.sfbTally) {
-      const t = ch.sfbTally.newValue || {};
-      $('tally').textContent = t.n || 0;
+      const tt = ch.sfbTally.newValue || {};
+      $('tally').textContent = tt.n || 0;
     }
     if (ch.sfbPending) {
       const arr = ch.sfbPending.newValue;
