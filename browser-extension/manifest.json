@@ -1,8 +1,14 @@
 {
   "manifest_version": 3,
   "name": "Social Favboard",
-  "version": "1.0.11",
+  "version": "1.0.12",
   "description": "在你自己的浏览器里读取抖音 / B站 / 小红书的喜欢与收藏，发送给 Obsidian 插件整理成白板。不额外请求任何平台接口。",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
   "permissions": ["storage"],
   "host_permissions": [
     "http://127.0.0.1/*",
@@ -46,6 +52,11 @@
   ],
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Social Favboard"
+    "default_title": "Social Favboard",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
   }
 }
