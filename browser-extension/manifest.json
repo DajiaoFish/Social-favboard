@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Social Favboard",
-  "version": "1.0.12",
+  "version": "1.0.13",
   "description": "在你自己的浏览器里读取抖音 / B站 / 小红书的喜欢与收藏，发送给 Obsidian 插件整理成白板。不额外请求任何平台接口。",
   "icons": {
     "16": "icons/icon16.png",
@@ -18,14 +18,7 @@
     "https://www.xiaohongshu.com/*"
   ],
   "background": {
-    "service_worker": "background.js",
-    "scripts": ["background.js"]
-  },
-  "browser_specific_settings": {
-    "gecko": {
-      "id": "social-favboard@dajaofish",
-      "strict_min_version": "128.0"
-    }
+    "service_worker": "background.js"
   },
   "content_scripts": [
     {
