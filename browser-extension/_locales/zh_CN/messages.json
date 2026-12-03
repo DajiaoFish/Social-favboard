@@ -1,0 +1,10 @@
+{
+  "extensionName": {
+    "message": "Social Favboard 收藏板",
+    "description": "扩展在浏览器与商店中文页显示的名称。"
+  },
+  "extensionDescription": {
+    "message": "在你自己的浏览器里读取抖音 / B站 / 小红书的喜欢与收藏，发送给 Obsidian 插件整理成白板。不额外请求任何平台接口。",
+    "description": "简短描述，商店建议 132 字符以内。"
+  }
+}

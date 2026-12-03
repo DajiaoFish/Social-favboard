@@ -1,0 +1,10 @@
+{
+  "extensionName": {
+    "message": "Social Favboard",
+    "description": "Extension name shown in the browser and in the store listing."
+  },
+  "extensionDescription": {
+    "message": "Reads your Douyin, Bilibili and Xiaohongshu saves and hands them to an Obsidian plugin as cards. No extra requests.",
+    "description": "Short description. Keep it under 132 characters."
+  }
+}
