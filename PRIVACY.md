@@ -18,7 +18,7 @@ A browser extension that runs only on `douyin.com`, `bilibili.com`, `space.bilib
 
 ### 2. What data it processes
 
-Only on your own collection pages (Douyin "Liked"/"Favorites", a Bilibili favorites folder, Xiaohongshu "Collected"/"Liked"), it reads the entries the page has already loaded and displayed:
+Only on your own collection pages (Douyin "Liked"/"Favorites", a Bilibili favorites folder or its Watch Later list, Xiaohongshu "Collected"/"Liked"), it reads the entries the page has already loaded and displayed:
 
 - video title
 - author / uploader name
@@ -63,7 +63,7 @@ We cannot recover or delete your data for you, because we never receive it.
 |---|---|
 | `storage` | Keep the delivery queue, port number, pairing token, daily counter and pause switch between browser sessions. |
 | `https://www.douyin.com/*` | Run the content script on your own Douyin collection pages. |
-| `https://www.bilibili.com/*`, `https://space.bilibili.com/*` | Run the content script on your own Bilibili favorites folder. |
+| `https://www.bilibili.com/*`, `https://space.bilibili.com/*` | Run the content script on your own Bilibili favorites folder or Watch Later page. |
 | `https://www.xiaohongshu.com/*` | Run the content script on your own Xiaohongshu collection pages. |
 | `http://127.0.0.1/*` | Deliver items to the Obsidian plugin on the same machine. Local traffic only. |
 
@@ -100,7 +100,7 @@ Social Favboard 读取你在抖音、B站或小红书上已经收藏的视频，
 
 ### 2. 处理哪些数据
 
-仅在你自己已登录的收藏类页面上（抖音「喜欢/收藏」、B站收藏夹、小红书「收藏/赞过」），读取该页面已经加载并显示出来的条目：
+仅在你自己已登录的收藏类页面上（抖音「喜欢/收藏」、B站收藏夹与「稍后再看」、小红书「收藏/赞过」），读取该页面已经加载并显示出来的条目：
 
 - 视频标题
 - 作者 / UP主名称
@@ -145,7 +145,7 @@ Social Favboard 读取你在抖音、B站或小红书上已经收藏的视频，
 |---|---|
 | `storage` | 在浏览器会话之间保留待发送队列、端口号、配对令牌、当日计数与暂停开关。 |
 | `https://www.douyin.com/*` | 在你本人的抖音收藏页面上运行内容脚本。 |
-| `https://www.bilibili.com/*`、`https://space.bilibili.com/*` | 在你本人的 B站收藏夹页面上运行内容脚本。 |
+| `https://www.bilibili.com/*`、`https://space.bilibili.com/*` | 在你本人的 B站收藏夹或「稍后再看」页面上运行内容脚本。 |
 | `https://www.xiaohongshu.com/*` | 在你本人的小红书收藏页面上运行内容脚本。 |
 | `http://127.0.0.1/*` | 把条目送达同一台机器上的 Obsidian 插件，仅本机通信。 |
 

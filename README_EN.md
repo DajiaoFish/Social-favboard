@@ -2,7 +2,7 @@
 
 [简体中文](README.md) | **English**
 
-**Control your saved videos on a 2D plane** — bulk-import your favorites from Douyin (likes / collections), Bilibili favorites folders and Xiaohongshu (collected / liked) onto an Obsidian Canvas board, each item becoming a card that carries its cover, title, author, duration and original link. Reposition, categorize and group them the way you would arrange physical photos on a desk, then assemble them into a video mind map.
+**Control your saved videos on a 2D plane** — bulk-import your favorites from Douyin (likes / collections), Bilibili favorites folders and Watch Later, and Xiaohongshu (collected / liked) onto an Obsidian Canvas board, each item becoming a card that carries its cover, title, author, duration and original link. Reposition, categorize and group them the way you would arrange physical photos on a desk, then assemble them into a video mind map.
 
 **No manual link-by-link copying.** The favorites list is captured directly from the page as you scroll, and every entry is rendered as a visual card — cover plus metadata.
 
@@ -26,7 +26,7 @@ If you would rather not sort anything by hand, the plugin groups cards by keywor
 
 | | |
 | --- | --- |
-| **Platforms** | Douyin (likes / collections), Bilibili favorites folders, Xiaohongshu (collected / liked) |
+| **Platforms** | Douyin (likes / collections), Bilibili favorites folders and Watch Later, Xiaohongshu (collected / liked) |
 | **Card contents** | Cover, title, author, duration, capture date, original link — one click returns to the source |
 | **On click** | Opens the original video. No media is downloaded, no local storage consumed |
 | **Organization** | Manual placement, keyword frames, or AI-driven semantic layout |

@@ -49,7 +49,7 @@
      不是你的收藏，扫进来全是垃圾数据。 */
   const PAGE_OK = {
     douyin: () => /^\/user\//i.test(location.pathname || ''),
-    bilibili: () => /favlist|medialist/i.test(location.pathname || ''),
+    bilibili: () => /favlist|medialist|watchlater|toview/i.test(location.pathname || ''),
     xhs: () => /\/user\/profile|collected|favorite|liked/i.test(location.pathname || ''),
   };
 
@@ -234,6 +234,23 @@
             url: `https://www.bilibili.com/video/${it.bvid}`,
             duration: Number(it.duration) || 0,
             tags: [].concat(it.tags || it.tag_list || []).map((x) => (typeof x === 'string' ? x : x && x.name)).filter(Boolean).slice(0, 10),
+          });
+        }
+      } else if (/history\/toview/i.test(url)) {
+        /* B站「稍后再看」：data.list[]，字段比收藏夹的 medias 浅一层，时长已是秒 */
+        const dd = d.data || d;
+        const list = dd.list || [];
+        for (const it of list) {
+          if (!it || !it.bvid) continue;
+          out.push({
+            id: String(it.bvid),
+            platform: 'bilibili',
+            title: String(it.title || '').trim().slice(0, 300),
+            author: (it.owner && it.owner.name) || (it.author && it.author.name) || '',
+            cover: String(it.pic || it.cover || '').replace(/^http:/, 'https:'),
+            url: `https://www.bilibili.com/video/${it.bvid}`,
+            duration: Number(it.duration) || 0,
+            tags: [],
           });
         }
       } else if (/note\/user_posted|user\/(collected|liked)|note\/feed|liked_list|collect_list|collected|liked/i.test(url)) {
