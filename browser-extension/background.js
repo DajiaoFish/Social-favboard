@@ -139,7 +139,12 @@ async function handleItems(incoming) {
     const last = withTok.length ? withTok[withTok.length - 1] : incoming[incoming.length - 1];
     if (last && last.url) {
       await chrome.storage.local.set({
-        sfbLast: { url: String(last.url).slice(0, 600), platform: last.platform || '', at: Date.now() },
+        sfbLast: {
+          url: String(last.url).slice(0, 600),
+          platform: last.platform || '',
+          kind: last.kind || '',
+          at: Date.now(),
+        },
       });
     }
   } catch (e) {

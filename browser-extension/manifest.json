@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "__MSG_extensionName__",
-  "version": "1.0.16",
+  "version": "2.0.0",
   "description": "__MSG_extensionDescription__",
   "default_locale": "en",
   "icons": {
@@ -16,7 +16,11 @@
     "https://www.douyin.com/*",
     "https://www.bilibili.com/*",
     "https://space.bilibili.com/*",
-    "https://www.xiaohongshu.com/*"
+    "https://www.xiaohongshu.com/*",
+    "https://www.youtube.com/*",
+    "https://www.tiktok.com/*",
+    "https://x.com/*",
+    "https://twitter.com/*"
   ],
   "background": {
     "service_worker": "background.js"
@@ -27,7 +31,11 @@
         "https://www.douyin.com/*",
         "https://www.bilibili.com/*",
         "https://space.bilibili.com/*",
-        "https://www.xiaohongshu.com/*"
+        "https://www.xiaohongshu.com/*",
+        "https://www.youtube.com/*",
+        "https://www.tiktok.com/*",
+        "https://x.com/*",
+        "https://twitter.com/*"
       ],
       "js": ["inject.js"],
       "world": "MAIN",
@@ -38,7 +46,11 @@
         "https://www.douyin.com/*",
         "https://www.bilibili.com/*",
         "https://space.bilibili.com/*",
-        "https://www.xiaohongshu.com/*"
+        "https://www.xiaohongshu.com/*",
+        "https://www.youtube.com/*",
+        "https://www.tiktok.com/*",
+        "https://x.com/*",
+        "https://twitter.com/*"
       ],
       "js": ["content.js"],
       "run_at": "document_idle"

@@ -1,8 +1,8 @@
 # Social Favboard · Favorites Board
 
-[简体中文](README.md) | **English**
+**English** | [简体中文](README.md)
 
-**Control your saved videos on a 2D plane** — bulk-import your favorites from Douyin (likes / collections), Bilibili favorites folders and Watch Later, and Xiaohongshu (collected / liked) onto an Obsidian Canvas board, each item becoming a card that carries its cover, title, author, duration and original link. Reposition, categorize and group them the way you would arrange physical photos on a desk, then assemble them into a video mind map.
+**Control your saved videos on a 2D plane** — bulk-import your favorites from Douyin (likes / collections), Bilibili favorites folders and Watch Later, Xiaohongshu (collected / liked), YouTube (Watch Later / Liked videos), TikTok (favorites / likes) and X (bookmarks / likes) onto an Obsidian Canvas board, each item becoming a card that carries its cover, title, author, duration and original link. Reposition, categorize and group them the way you would arrange physical photos on a desk, then assemble them into a video mind map.
 
 **No manual link-by-link copying.** The favorites list is captured directly from the page as you scroll, and every entry is rendered as a visual card — cover plus metadata.
 
@@ -26,7 +26,7 @@ If you would rather not sort anything by hand, the plugin groups cards by keywor
 
 | | |
 | --- | --- |
-| **Platforms** | Douyin (likes / collections), Bilibili favorites folders and Watch Later, Xiaohongshu (collected / liked) |
+| **Platforms** | Douyin (likes / collections), Bilibili favorites and Watch Later, Xiaohongshu (collected / liked), YouTube (Watch Later / Liked videos), TikTok (favorites / likes), X (bookmarks / likes) |
 | **Card contents** | Cover, title, author, duration, capture date, original link — one click returns to the source |
 | **On click** | Opens the original video. No media is downloaded, no local storage consumed |
 | **Organization** | Manual placement, keyword frames, or AI-driven semantic layout |
@@ -164,8 +164,11 @@ In Obsidian: Settings → Community plugins → Social Favboard:
    | Platform | Where | URL pattern |
    |---|---|---|
    | Douyin | Avatar → **Likes / Collections** | `/user/...` |
-   | Bilibili | A **favorites folder** | contains `favlist` |
+   | Bilibili | A **favorites folder** or **Watch Later** | contains `favlist`, or `/watchlater/` |
    | Xiaohongshu | Profile → **Collected** or **Liked** | `/user/profile/...` |
+   | YouTube | **Watch Later** or **Liked videos** (both are playlists) | `playlist?list=WL` / `list=LL` |
+   | TikTok | Profile → **Favorites** or **Liked** | `/favorites` / `/liked` |
+   | X | **Bookmarks**, or your **Likes** | `/i/bookmarks` / `/<user>/likes` |
 
 2. **Scroll down normally** — click nothing
 3. After a bit, check the board in Obsidian
@@ -191,6 +194,7 @@ Saved 2026-10-31
 - **Saved date**: the day the item was captured (older cards lack this field, so the line is omitted);
 - **#topic**: only appears in keyword auto-classification mode;
 - Xiaohongshu cards carry an extra search link as fallback — when no token is available, only the search link is given.
+- **Text-only X posts** become a card with no cover at all: just the text plus the original link. Posts with an image use the first image as the cover; video posts use the poster frame. Multi-image posts take image 1 and mark the title `[1/4]` — no stitching.
 
 ## Classification: manual or keyword
 
@@ -284,7 +288,7 @@ Two more things to know: **tokens expire** after a few days, so tokened cards al
 Orange number = that many items haven't been delivered to Obsidian yet (usually Obsidian is closed or the plugin disabled; it auto-retries once opened). Gray `OFF` = collection paused. Nothing shown = all normal.
 
 **Scrolled a lot but the board stays empty**
-Check the icon number first: a number means items were captured but not delivered; no number means the page isn't in the collection whitelist — only Douyin **Likes / Collections**, Bilibili **favorites folders** and Xiaohongshu **Collected / Liked** **list pages** are collected; note detail pages, home pages and search pages are not.
+Check the icon number first: a number means items were captured but not delivered; no number means the page isn't in the collection whitelist — only collection **list pages** are collected: Douyin **Likes / Collections**, Bilibili **favorites folders** and **Watch Later**, Xiaohongshu **Collected / Liked**, YouTube **Watch Later** / **Liked videos** (or a self-made playlist), TikTok **Favorites** / **Liked**, X **Bookmarks** / **Likes**. Video detail pages, home pages, feeds and search pages are not.
 
 **Extension shows "Not connected"**
 Obsidian is closed or the plugin is disabled. Data stays buffered in the browser (up to 5000 items) and auto-delivers when Obsidian opens.
@@ -307,7 +311,7 @@ Only the currently open one is scanned; open each folder in turn.
 
 **You only get what you scroll past.** The platform loads one batch per screen; no scroll, no request. That's platform behavior no tool can break through.
 
-**Platform redesigns can break it.** Douyin and Xiaohongshu change their page structures fairly often; the extension may need updates. Bilibili has a stable public interface and holds up better.
+**Platform redesigns can break it.** Douyin, Xiaohongshu and X change their page structures fairly often; the extension may need updates. Bilibili and YouTube have the most stable structures and hold up better.
 
 **Desktop only — for collecting.** The plugin needs Node's `http` module for the local port, which Obsidian mobile can't run, so new cards are captured on your computer only. Boards already written are unaffected: `.canvas` files and covers are ordinary vault files, so on your phone you can still open the board, drag cards around and tap one to jump back to the video.
 
@@ -317,9 +321,9 @@ Only the currently open one is scanned; open each folder in turn.
 
 ## Want more platforms? PRs welcome
 
-> **想支持更多平台（油管 / Twitter-X / Instagram…）？欢迎提交 PR！**
+> **想支持更多平台（Instagram / Pinterest / Reddit…）？欢迎提交 PR！**
 
-Only Douyin, Bilibili and Xiaohongshu are supported right now. If you'd like YouTube, Twitter/X or others, don't ask for permission — fork the repo, add it and open a pull request.
+Six platforms are supported right now: Douyin, Bilibili, Xiaohongshu, YouTube, TikTok and X. Instagram, Pinterest and Reddit are the obvious next candidates — if you want one, don't ask for permission: fork the repo, add it and open a pull request.
 
 The integration points are concentrated in `browser-extension/content.js`:
 
@@ -328,7 +332,7 @@ The integration points are concentrated in `browser-extension/content.js`:
 3. API response parsing (primary) + DOM scan selectors (fallback);
 4. Link generation (that platform's original-post URL format).
 
-The Obsidian plugin barely needs changes — it doesn't care where content came from.
+The Obsidian plugin needs four small additions per platform — a label, a referer, an id pattern and a card-link pattern — otherwise the card is written but not recognised when organising the board.
 
 **The three iron rules apply to every new platform**: listen only to the page's own requests, send no extra requests, never touch login states. PRs violating these will be rejected outright. Run `npm test` before submitting, and see [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -336,7 +340,7 @@ The Obsidian plugin barely needs changes — it doesn't care where content came 
 
 ## Scope and caveats
 
-**This is an unofficial tool, not affiliated with Douyin, Bilibili or Xiaohongshu.**
+**This is an unofficial tool, not affiliated with Douyin, Bilibili, Xiaohongshu, YouTube, TikTok or X.**
 
 How it works, point by point:
 
@@ -403,7 +407,7 @@ No build step, no third-party dependencies — edit, save, done.
 npm test        # run the test suite (Node built-in vm simulates the browser & Obsidian)
 ```
 
-Coverage: port communication, token validation, CORS preflight, response parsing for three platforms, canvas node format and layout, path sanitizing, junk filtering, batch limits, pause switch.
+Coverage: port communication, token validation, CORS preflight, response parsing for six platforms, canvas node format and layout, path sanitizing, junk filtering, batch limits, pause switch.
 
 **After changing code:**
 

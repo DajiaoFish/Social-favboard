@@ -17,18 +17,27 @@
   if (/douyin\.com$/i.test(host)) PLAT = 'douyin';
   else if (/bilibili\.com$/i.test(host)) PLAT = 'bilibili';
   else if (/xiaohongshu\.com$/i.test(host)) PLAT = 'xhs';
+  else if (/(^|\.)youtube\.com$/i.test(host)) PLAT = 'youtube';
+  else if (/(^|\.)tiktok\.com$/i.test(host)) PLAT = 'tiktok';
+  else if (/(^|\.)(x|twitter)\.com$/i.test(host)) PLAT = 'x';
   if (!PLAT) return;
 
   const LINK_PATTERNS = {
     douyin: /\/(?:video|note|slides)\/(\d{15,25})/,
     bilibili: /\/video\/(BV[0-9A-Za-z]{10}|av\d+)/i,
     xhs: /\/(?:explore|discovery\/item)\/([0-9a-f]{16,32})/,
+    youtube: /[?&]v=([A-Za-z0-9_-]{11})/,
+    tiktok: /\/video\/(\d{15,25})/,
+    x: /\/status(?:es)?\/(\d{10,25})/,
   };
 
   const COVER_HOSTS = {
     douyin: /(douyinpic|byteimg|aweme|douyin\.com)/i,
     bilibili: /(hdslb|bilibili)/i,
     xhs: /(xhscdn|xiaohongshu)/i,
+    youtube: /(ytimg\.com|ggpht\.com|youtube\.com)/i,
+    tiktok: /(tiktokcdn|ibyteimg|byteoversea|tiktok\.com)/i,
+    x: /(twimg\.com)/i,
   };
 
   /* 无意义标题黑名单：图片 alt 常是 "icon" 这类占位文本 */
@@ -51,6 +60,12 @@
     douyin: () => /^\/user\//i.test(location.pathname || ''),
     bilibili: () => /favlist|medialist|watchlater|toview/i.test(location.pathname || ''),
     xhs: () => /\/user\/profile|collected|favorite|liked/i.test(location.pathname || ''),
+    /* 油管：只有带 list= 的播放列表页才收。WL=稍后观看，LL=喜欢的视频，PL/UU=自建列表 */
+    youtube: () => /[?&]list=/i.test(location.search || ''),
+    /* TikTok：只认收藏/点赞这两个页签，别人主页和推荐流一律不收 */
+    tiktok: () => /favorite|liked|collection|saved/i.test((location.pathname || '') + (location.search || '')),
+    /* X：只认书签页和「喜欢」页，首页时间线和别人的时间线一律不收 */
+    x: () => /\/i\/bookmarks/i.test(location.pathname || '') || /\/likes\/?$/i.test(location.pathname || ''),
   };
 
   const seen = new Set();
@@ -59,9 +74,18 @@
   /* 总开关：paused = true 时彻底停止抓取（不扫描、不接收、不发送） */
   let paused = false;
 
-  function makeUrl(id) {
+  function makeUrl(id, author) {
     if (PLAT === 'douyin') return `https://www.douyin.com/video/${id}`;
     if (PLAT === 'bilibili') return id.startsWith('av') ? `https://www.bilibili.com/video/${id}` : `https://www.bilibili.com/video/${id}`;
+    if (PLAT === 'youtube') return `https://www.youtube.com/watch?v=${id}`;
+    if (PLAT === 'tiktok') {
+      const u = String(author || '').replace(/^@/, '');
+      return u ? `https://www.tiktok.com/@${u}/video/${id}` : `https://www.tiktok.com/video/${id}`;
+    }
+    if (PLAT === 'x') {
+      const u = String(author || '').replace(/^@/, '').split(/\s+/).pop() || '';
+      return u ? `https://x.com/${u}/status/${id}` : `https://x.com/i/status/${id}`;
+    }
     return `https://www.xiaohongshu.com/explore/${id}`;
   }
 
@@ -196,10 +220,253 @@
   /* =======================================================
    * 一、接口响应 → 卡片
    * ======================================================= */
+
+  /* ---------- 油管 ----------
+     首屏 ytInitialData 和滚动时页面自己发的 browse 响应是同一套结构。
+     里面装着 playlistVideoRenderer（经典播放列表项）、videoRenderer、
+     lockupViewModel（新版卡片的容器）。递归找这三种，命中即停，不重复计。 */
+  function ytText(t) {
+    if (!t) return '';
+    if (typeof t === 'string') return t;
+    if (t.simpleText) return String(t.simpleText);
+    if (Array.isArray(t.runs)) return t.runs.map((r) => (r && r.text) || '').join('');
+    if (t.content) return typeof t.content === 'string' ? t.content : ytText(t.content);
+    return '';
+  }
+
+  function ytSeconds(s) {
+    const p = String(s || '').split(':').map(Number);
+    if (!p.length || p.some(isNaN)) return 0;
+    return p.reduce((a, b) => a * 60 + b, 0);
+  }
+
+  function ytThumb(id, thumbs) {
+    let best = '';
+    let bestW = -1;
+    if (Array.isArray(thumbs)) {
+      for (const t of thumbs) {
+        const u = t && (t.url || t.src);
+        const w = Number(t && t.width) || 0;
+        if (u && w >= bestW) {
+          best = String(u);
+          bestW = w;
+        }
+      }
+    }
+    if (best) return best.replace(/^\/\//, 'https://');
+    return id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : '';
+  }
+
+  function ytItemFromVideo(v) {
+    const id = String(v.videoId || '');
+    const byline = ytText(v.shortBylineText || v.ownerText || v.longBylineText);
+    return {
+      id,
+      platform: 'youtube',
+      title: ytText(v.title).replace(/\s+/g, ' ').trim().slice(0, 300),
+      author: byline.replace(/\s+/g, ' ').trim().slice(0, 80),
+      cover: ytThumb(id, (v.thumbnail && v.thumbnail.thumbnails) || []),
+      url: `https://www.youtube.com/watch?v=${id}`,
+      duration: ytSeconds(ytText(v.lengthText)),
+      tags: [],
+    };
+  }
+
+  function ytItemFromLockup(l) {
+    const id = String(l.contentId || '');
+    if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return null;
+    const md = (l.metadata && l.metadata.lockupMetadataViewModel) || {};
+    let byline = '';
+    try {
+      const rows = md.metadataRows || [];
+      for (const r of rows) {
+        for (const p of r.metadataParts || []) {
+          const t = ytText(p && p.text);
+          if (t) {
+            byline = t;
+            break;
+          }
+        }
+        if (byline) break;
+      }
+    } catch (e) {
+      /* 结构变了就留空，不影响标题和封面 */
+    }
+    const src =
+      (l.contentImage && l.contentImage.thumbnailViewModel && l.contentImage.thumbnailViewModel.image && l.contentImage.thumbnailViewModel.image.sources) || [];
+    return {
+      id,
+      platform: 'youtube',
+      title: ytText(md.title).replace(/\s+/g, ' ').trim().slice(0, 300),
+      author: String(byline).replace(/\s+/g, ' ').trim().slice(0, 80),
+      cover: ytThumb(id, src),
+      url: `https://www.youtube.com/watch?v=${id}`,
+      duration: 0,
+      tags: [],
+    };
+  }
+
+  function ytWalk(node, out, depth, budget) {
+    if (!node || typeof node !== 'object') return;
+    if (depth > 32 || budget.n <= 0) return;
+    budget.n--;
+    if (Array.isArray(node)) {
+      for (const c of node) ytWalk(c, out, depth + 1, budget);
+      return;
+    }
+    const pv = node.playlistVideoRenderer;
+    if (pv && pv.videoId) {
+      out.push(ytItemFromVideo(pv));
+      return;
+    }
+    const vr = node.videoRenderer;
+    if (vr && vr.videoId) {
+      out.push(ytItemFromVideo(vr));
+      return;
+    }
+    const lk = node.lockupViewModel;
+    if (lk && lk.contentId) {
+      const it = ytItemFromLockup(lk);
+      if (it) out.push(it);
+      return;
+    }
+    for (const k in node) {
+      const c = node[k];
+      if (c && typeof c === 'object') ytWalk(c, out, depth + 1, budget);
+    }
+  }
+
+  function uniqById(list) {
+    const m = new Map();
+    for (const it of list) {
+      if (it && it.id && !m.has(it.id)) m.set(it.id, it);
+    }
+    return Array.from(m.values());
+  }
+
+  function parseYouTube(d) {
+    /* 只在带 list= 的播放列表页收。首页推荐、搜索结果、单视频页一律不收 */
+    if (!PAGE_OK.youtube()) return [];
+    const out = [];
+    try {
+      ytWalk(d, out, 0, { n: 40000 });
+    } catch (e) {
+      /* 单条结构异常不影响其它 */
+    }
+    return uniqById(out);
+  }
+
+  /* ---------- TikTok ----------
+     与抖音同源：itemList[] 里就是完整字段，封面/时长/作者一次给全。
+     只认收藏与点赞页，主页作品和推荐流不收。 */
+  function parseTikTok(d) {
+    if (!PAGE_OK.tiktok()) return [];
+    const out = [];
+    const list = d.itemList || (d.data && d.data.itemList) || [];
+    for (const it of list) {
+      if (!it || !it.id) continue;
+      const v = it.video || {};
+      const uniq = (it.author && (it.author.uniqueId || it.author.nickname)) || '';
+      const cover = v.cover || v.originCover || v.dynamicCover || '';
+      out.push({
+        id: String(it.id),
+        platform: 'tiktok',
+        title: String(it.desc || '').replace(/\s+/g, ' ').trim().slice(0, 300),
+        author: uniq,
+        cover: String(cover).replace(/^http:/, 'https:'),
+        url: makeUrl(String(it.id), uniq),
+        duration: v.duration ? Math.round(Number(v.duration)) : 0,
+        tags: (String(it.desc || '').match(/#[^\s#]+/g) || []).map((s) => s.slice(1)).slice(0, 10),
+      });
+    }
+    return out;
+  }
+
+  /* ---------- X ----------
+     GraphQL 响应嵌套极深，不按固定路径取，而是找「有 rest_id 又有 full_text」
+     的对象当推文。引用推文在匹配点上就停住，不往里钻，避免把被引用的推文
+     当成单独一条收进来（否则卡片会指向 A 而封面是 B）。 */
+  function xItem(r) {
+    const lg = r.legacy || {};
+    const core = r.core || {};
+    const ul = (core.user_results && core.user_results.result && core.user_results.result.legacy) || {};
+    const screen = String(ul.screen_name || '');
+    const name = String(ul.name || screen);
+
+    /* 长推文正文在 note_tweet 里，legacy.full_text 是被截断的那份 */
+    let text = String(lg.full_text || '');
+    const note = r.note_tweet && r.note_tweet.note_tweet_results && r.note_tweet.note_tweet_results.result;
+    if (note && note.text) text = String(note.text);
+    if (!text.trim()) return null;
+
+    const media = (lg.extended_entities && lg.extended_entities.media) || (lg.entities && lg.entities.media) || [];
+    let cover = '';
+    if (media.length) {
+      const m0 = media[0] || {};
+      cover = String(m0.media_url_https || m0.media_url || '').replace(/^http:/, 'https:');
+      /* 只给 /media/ 下的图加大图参数；视频封帧（amplify_video_thumb）不吃这个参数 */
+      if (cover && /\/media\//.test(cover) && !/\?/.test(cover)) cover += '?name=large';
+    }
+
+    const id = String(r.rest_id);
+    return {
+      id,
+      platform: 'x',
+      /* kind=text 时 cover 为空，插件端据此走「纯文字卡」而不是下载封面 */
+      kind: cover ? 'media' : 'text',
+      title: text.replace(/\s+/g, ' ').trim().slice(0, 300),
+      author: name && screen ? `${name} @${screen}` : screen || name,
+      cover,
+      url: screen ? `https://x.com/${screen}/status/${id}` : `https://x.com/i/status/${id}`,
+      duration: 0,
+      tags: (text.match(/#[^\s#]+/g) || []).map((s) => s.slice(1)).slice(0, 10),
+    };
+  }
+
+  function xWalk(node, out, depth, budget, ids) {
+    if (!node || typeof node !== 'object') return;
+    if (depth > 16 || budget.n <= 0) return;
+    budget.n--;
+    if (Array.isArray(node)) {
+      for (const c of node) xWalk(c, out, depth + 1, budget, ids);
+      return;
+    }
+    if (node.rest_id && node.legacy && (node.legacy.full_text || (node.note_tweet && node.note_tweet.note_tweet_results))) {
+      const it = xItem(node);
+      if (it && !ids.has(it.id)) {
+        ids.add(it.id);
+        out.push(it);
+      }
+      return;
+    }
+    for (const k in node) {
+      const c = node[k];
+      if (c && typeof c === 'object') xWalk(c, out, depth + 1, budget, ids);
+    }
+  }
+
+  function parseX(d) {
+    /* 只在书签页和「喜欢」页收，首页时间线不收 */
+    if (!PAGE_OK.x()) return [];
+    const out = [];
+    try {
+      xWalk(d, out, 0, { n: 20000 }, new Set());
+    } catch (e) {
+      /* 结构变了就当这一批没看懂，下一批再试 */
+    }
+    return out;
+  }
+
   function parsePayload(url, d) {
     const out = [];
     try {
-      if (/aweme\/v1\/web\/aweme\/(favorite|collection)/i.test(url)) {
+      if (/^yt-initial$/i.test(url) || /youtubei\/v1\//i.test(url)) {
+        out.push.apply(out, parseYouTube(d));
+      } else if (/item_list/i.test(url)) {
+        out.push.apply(out, parseTikTok(d));
+      } else if (/\/api\/graphql\//i.test(url)) {
+        out.push.apply(out, parseX(d));
+      } else if (/aweme\/v1\/web\/aweme\/(favorite|collection)/i.test(url)) {
         const list = d.aweme_list || (d.data && d.data.aweme_list) || [];
         for (const it of list) {
           if (!it || !it.aweme_id) continue;
@@ -298,7 +565,8 @@
       return;
     }
 
-    harvestTokens(m.d);
+    /* token 挖掘只对小红书有意义；油管和 X 的响应动辄几 MB，没必要跟着走一遍 */
+    if (PLAT === 'xhs') harvestTokens(m.d);
     const items = parsePayload(m.u || '', m.d);
     applyTokens();
     if (!items.length) return;
@@ -346,8 +614,23 @@
     return best;
   }
 
-  function pickTitle(a, box, img) {
+  function pickTitle(a, box, img, plat) {
     const candidates = [];
+
+    /* 新平台的选择器不走 class 猜谜，直接认它们的稳定标记 */
+    if (box) {
+      if (plat === 'x') {
+        const tt = box.querySelector('[data-testid="tweetText"]');
+        if (tt && tt.innerText) candidates.push(tt.innerText);
+      } else if (plat === 'youtube') {
+        const yt = box.querySelector('#video-title');
+        if (yt) {
+          const t = yt.getAttribute && yt.getAttribute('title');
+          if (t) candidates.push(t);
+          if (yt.textContent) candidates.push(yt.textContent);
+        }
+      }
+    }
 
     if (img && img.alt) candidates.push(img.alt);
 
@@ -375,8 +658,16 @@
     return '';
   }
 
-  function pickAuthor(box) {
+  function pickAuthor(box, plat) {
     if (!box) return '';
+    /* X 的作者在 User-Name 区块里，class 是乱的，只认 data-testid 和 href */
+    if (plat === 'x') {
+      const un = box.querySelector('[data-testid="User-Name"] a[href^="/"]');
+      if (un) {
+        const h = String(un.getAttribute('href') || '').split('/').filter(Boolean)[0];
+        if (h && h.length < 25) return h;
+      }
+    }
     const el = box.querySelector('[class*="author"],[class*="up-name"],[class*="nickname"],[class*="username"]');
     if (el && el.textContent) {
       const t = el.textContent.trim();
@@ -414,20 +705,22 @@
 
       const box = climb(a, 6);
       const img = pickImage(box, PLAT);
-      const title = pickTitle(a, box, img);
+      const title = pickTitle(a, box, img, PLAT);
 
       /* 标题是 "icon" 这类占位文本 → 大概率不是真视频卡片，丢弃 */
       if (isJunkTitle(title)) continue;
 
-      const author = pickAuthor(box);
+      const author = pickAuthor(box, PLAT);
+      const cover = img ? img.currentSrc || img.src || '' : '';
 
       if (add({
         id,
         platform: PLAT,
+        ...(PLAT === 'x' ? { kind: cover ? 'media' : 'text' } : {}),
         title,
         author,
-        cover: img ? (img.currentSrc || img.src || '') : '',
-        url: PLAT === 'xhs' ? xhsUrl(id, href, '', '') : makeUrl(id),
+        cover,
+        url: PLAT === 'xhs' ? xhsUrl(id, href, '', '') : makeUrl(id, author),
         duration: 0,
       })) {
         added++;
@@ -611,6 +904,9 @@
   // 调试出口：方便在控制台核对解析结果，也用于自动化测试
   window.__sfbTest = {
     parsePayload,
+    parseYouTube,
+    parseTikTok,
+    parseX,
     pickTitle,
     pickAuthor,
     pickImage,

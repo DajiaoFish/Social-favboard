@@ -92,6 +92,13 @@ async function refresh() {
       el.textContent = t('lastDouyinOk');
     } else if (/bilibili\.com/.test(raw)) {
       el.textContent = t('lastBiliOk');
+    } else if (/youtube\.com/.test(raw)) {
+      el.textContent = t('lastYoutubeOk');
+    } else if (/tiktok\.com/.test(raw)) {
+      el.textContent = t('lastTiktokOk');
+    } else if (/(^|\.|\/\/)(x|twitter)\.com/.test(raw)) {
+      /* 纯文字推文没有封面，这里直接标出来，免得以为封面下载失败了 */
+      el.textContent = (st.sfbLast && st.sfbLast.kind === 'text') ? t('lastXText') : t('lastXOk');
     } else {
       el.textContent = raw.slice(0, 40);
     }

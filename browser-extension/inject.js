@@ -8,7 +8,7 @@
   if (window.__sfbInjected) return;
   window.__sfbInjected = true;
 
-  var WATCH = /aweme\/v1\/web\/aweme\/(favorite|collection)|fav\/resource\/list|history\/toview|note\/user_posted|user_posted|user\/collected|user\/liked|note\/feed|liked_list|collect_list/i;
+  var WATCH = /aweme\/v1\/web\/aweme\/(favorite|collection)|fav\/resource\/list|history\/toview|note\/user_posted|user_posted|user\/collected|user\/liked|note\/feed|liked_list|collect_list|youtubei\/v1\/(?:browse|next|playlist)|\/api\/(?:post|recommend|user)\/item_list|\/api\/item_list|\/(?:i|1\.1)\/api\/graphql\//i;
 
   /* 小红书的接口全在 /api/sns/web 下，但路径改得很勤。
      这里把整段 API 都旁听：响应里只要出现 xsec_token，会被 content.js 的
@@ -73,6 +73,33 @@
     } catch (e) {}
     return XS.apply(this, arguments);
   };
+
+  /* ---------- 油管首屏 ----------
+     播放列表页的数据直接写在 HTML 里，页面解析后就是 window.ytInitialData。
+     这是页面自己已经拿到的东西，不额外请求，只是等它出现后抄一份。
+     页面是单页应用，切换列表时要重新抄，所以挂 yt-navigate-finish。 */
+  function pumpYouTube() {
+    var d = window.ytInitialData;
+    if (!d) return false;
+    window.postMessage({ __sfbBridge: 1, u: 'yt-initial', d: d }, '*');
+    return true;
+  }
+
+  if (/youtube\.com$/i.test(location.hostname)) {
+    var tries = 0;
+    var timer = setInterval(function () {
+      tries++;
+      if (pumpYouTube() || tries >= 40) clearInterval(timer);
+    }, 250);
+
+    window.addEventListener('yt-navigate-finish', function () {
+      try {
+        pumpYouTube();
+      } catch (e) {
+        /* 页面还没就绪，忽略 */
+      }
+    });
+  }
 
   /* ---------- 地址栏 ----------
      点开笔记时，前端会把带 xsec_token 的地址推进 history。

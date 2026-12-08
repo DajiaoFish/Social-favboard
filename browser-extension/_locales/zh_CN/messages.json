@@ -1,7 +1,7 @@
 {
-  "extensionName": { "message": "Social Favboard 收藏板" },
+  "extensionName": { "message": "Social Favboard 收藏板 · 多平台" },
   "extensionDescription": {
-    "message": "在你自己的浏览器里读取抖音 / B站 / 小红书的喜欢与收藏，发送给 Obsidian 插件整理成白板。不额外请求任何平台接口。"
+    "message": "在你自己的浏览器里读取抖音 / B站 / 小红书 / 油管 / TikTok / X 的喜欢与收藏，发送给 Obsidian 插件整理成白板。不额外请求任何平台接口。"
   },
 
   "statusChecking": { "message": "正在检查 Obsidian…" },
@@ -26,7 +26,7 @@
     "message": "这里只负责把滞留内容再发给 Obsidian 插件，不写卡片。写入白板由插件的「新采集的视频自动写入白板」或面板上的「立即写入」决定。"
   },
   "hintUsage": {
-    "message": "打开抖音 / B站 / 小红书的收藏或喜欢页，正常往下滚动，内容会自动收集。"
+    "message": "打开抖音 / B站 / 小红书 / 油管 / TikTok / X 的收藏或喜欢页，正常往下滚动，内容会自动收集。"
   },
 
   "msgPaused": { "message": "已暂停，所有标签页立即停止抓取" },
@@ -47,6 +47,10 @@
   "lastXhsNoToken": { "message": "小红书 · 缺 token ✗" },
   "lastDouyinOk": { "message": "抖音 · 正常" },
   "lastBiliOk": { "message": "B站 · 正常" },
+  "lastYoutubeOk": { "message": "油管 · 正常" },
+  "lastTiktokOk": { "message": "TikTok · 正常" },
+  "lastXText": { "message": "X · 纯文字（无封面）" },
+  "lastXOk": { "message": "X · 正常" },
 
   "errNoPlugin": { "message": "没找到 Obsidian 插件，请确认插件已启用" },
   "errBadToken": { "message": "配对令牌不匹配，请重新打开 Obsidian 插件" },

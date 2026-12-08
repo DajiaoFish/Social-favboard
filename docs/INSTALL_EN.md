@@ -2,7 +2,7 @@
 
 Step-by-step version: from downloading on GitHub to the first card appearing on your board, in four steps. No command line, no Node.js needed at any point.
 
-[中文版](../安装教程.md) | **English**
+**English** | [中文版](../安装教程.md)
 
 ---
 
@@ -204,7 +204,7 @@ Nothing to configure on the browser side — the extension finds and pairs with 
 
 ## Step 4: Verify
 
-1. Open Xiaohongshu "Profile → Collected" (or Douyin "Likes / Collections", or a Bilibili favorites folder).
+1. Open Xiaohongshu "Profile → Collected" (or Douyin "Likes / Collections", a Bilibili favorites folder, YouTube "Watch Later", TikTok "Favorites", or X "Bookmarks").
 2. **Scroll down slowly** so the list loads new content.
 3. Watch the extension icon on the browser toolbar:
    - No number → normal, data already went into Obsidian;
@@ -232,7 +232,7 @@ Nothing to configure on the browser side — the extension finds and pairs with 
 
 When a new version is out, download the new ZIP from GitHub (Code → Download ZIP), then:
 
-- **Browser extension (Edge / Chrome, etc.)**: overwrite the files in your permanent `browser-extension` folder with the new ones, then click the **refresh arrow** on the extension card in `edge://extensions`, and **refresh (F5) every open** Douyin / Bilibili / Xiaohongshu tab.
+- **Browser extension (Edge / Chrome, etc.)**: overwrite the files in your permanent `browser-extension` folder with the new ones, then click the **refresh arrow** on the extension card in `edge://extensions`, and **refresh (F5) every open** Douyin / Bilibili / Xiaohongshu / YouTube / TikTok / X tab.
 - **Browser extension (Firefox)**: overwrite the files the same way, then in `about:debugging#/runtime/this-firefox` click **"Reload"**, then refresh tabs. Note that **permissions must be granted again** after reloading.
 - **Obsidian plugin**: overwrite the files in `.obsidian\plugins\social-favboard\`, then toggle the plugin off and on in Obsidian.
 

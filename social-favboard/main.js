@@ -82,12 +82,44 @@ const CANVAS_COLORS = [
   { v: '6', name: '紫' },
 ];
 
-const PLATFORM_LABEL = { douyin: '抖音', bilibili: 'B站', xhs: '小红书' };
+/* 支持的全部平台。新增平台只改这一处，下面所有遍历都跟着走，
+   不会出现「漏改某个数组导致新平台不去重」这类问题。 */
+const PLATFORMS = ['douyin', 'bilibili', 'xhs', 'youtube', 'tiktok', 'x'];
+
+const PLATFORM_LABEL = {
+  douyin: '抖音',
+  bilibili: 'B站',
+  xhs: '小红书',
+  youtube: '油管',
+  tiktok: 'TikTok',
+  x: 'X',
+};
+
 const PLATFORM_REFERER = {
   douyin: 'https://www.douyin.com/',
   bilibili: 'https://www.bilibili.com/',
   xhs: 'https://www.xiaohongshu.com/',
+  youtube: 'https://www.youtube.com/',
+  tiktok: 'https://www.tiktok.com/',
+  x: 'https://x.com/',
 };
+
+/* 按平台键生成 { douyin: [], bilibili: [], ... } 这类空表 */
+function emptyByPlatform(make) {
+  const out = {};
+  for (const k of PLATFORMS) out[k] = make ? make() : [];
+  return out;
+}
+
+/* 去重记录总条数：各平台相加，新增平台不用再改这里的相加式 */
+function countSynced(synced) {
+  let n = 0;
+  for (const k of PLATFORMS) {
+    const a = synced && synced[k];
+    if (Array.isArray(a)) n += a.length;
+  }
+  return n;
+}
 
 const DEFAULT_SETTINGS = {
   topics: [{ id: 'topic_default', name: '未分类', color: '5' }],
@@ -116,7 +148,7 @@ const DEFAULT_SETTINGS = {
   autoWrite: false,
   dedupe: true,
   bridgeToken: '',
-  synced: { douyin: [], bilibili: [], xhs: [] },
+  synced: emptyByPlatform(),
 };
 
 /* =========================================================
@@ -166,11 +198,14 @@ const ID_PATTERNS = [
   { platform: 'douyin', re: /douyin\.com\/video\/(\d{6,})/i, file: /^douyin-(.+)$/i },
   { platform: 'bilibili', re: /bilibili\.com\/video\/((?:BV|av)[0-9A-Za-z]+)/i, file: /^bilibili-(.+)$/i },
   { platform: 'xhs', re: /xiaohongshu\.com\/(?:explore|discovery\/item)\/([0-9a-zA-Z]+)/i, file: /^xhs-(.+)$/i },
+  { platform: 'youtube', re: /youtube\.com\/watch\?v=([A-Za-z0-9_-]{11})/i, file: /^youtube-(.+)$/i },
+  { platform: 'tiktok', re: /tiktok\.com\/(?:@[^/]+\/)?video\/(\d{10,})/i, file: /^tiktok-(.+)$/i },
+  { platform: 'x', re: /(?:x|twitter)\.com\/(?:[^/]+\/)?status\/(\d{10,})/i, file: /^x-(.+)$/i },
 ];
 
 function extractIdsFromCanvas(json) {
-  const out = { douyin: [], bilibili: [], xhs: [] };
-  const seen = { douyin: new Set(), bilibili: new Set(), xhs: new Set() };
+  const out = emptyByPlatform();
+  const seen = emptyByPlatform(() => new Set());
   const nodes = json && Array.isArray(json.nodes) ? json.nodes : [];
 
   const push = (platform, id) => {
@@ -429,7 +464,9 @@ function buildCardText(card, topic) {
       lines.push('', `[🔍 在小红书搜索这条](${xhsSearchUrl(card.title)})`);
     }
   } else {
-    lines.push('', `[▶ 打开原视频](${card.url})`);
+    /* 纯文字推文没有视频，链接文案写成「打开原帖」才不别扭 */
+    const word = card.platform === 'x' || card.kind === 'text' ? '打开原帖' : '打开原视频';
+    lines.push('', `[▶ ${word}](${card.url})`);
   }
   return lines.join('\n');
 }
@@ -533,7 +570,8 @@ async function appendNodes(app, canvasPath, newNodes) {
  * 早期只认第一种，导致小红书卡片整理时被当成「别人的节点」，原地不动。
  */
 const CARD_MARKS = ['[▶ 打开原视频]', '[▶ 打开原帖]', '[🔍 在小红书搜索这条]'];
-const CARD_LINK_RE = /\[[^\]]*\]\(https?:\/\/(?:www\.)?(?:douyin\.com|bilibili\.com|xiaohongshu\.com)\//i;
+const CARD_LINK_RE =
+  /\[[^\]]*\]\(https?:\/\/(?:www\.)?(?:douyin\.com|bilibili\.com|xiaohongshu\.com|youtube\.com|tiktok\.com|x\.com|twitter\.com)\//i;
 
 function isCardText(text) {
   const s = String(text || '');
@@ -1410,10 +1448,7 @@ class VccSettingTab extends PluginSettingTab {
 
     /* ---- 去重记录 ---- */
     containerEl.createEl('h3', { text: T('去重记录', 'Duplicate records') });
-    const total =
-      (this.plugin.settings.synced.douyin || []).length +
-      (this.plugin.settings.synced.bilibili || []).length +
-      (this.plugin.settings.synced.xhs || []).length;
+    const total = countSynced(this.plugin.settings.synced);
     containerEl.createEl('p', {
       cls: 'setting-item-description',
       text: T(`已记录 ${total} 条收过的内容。`, `${total} items recorded.`),
@@ -1461,7 +1496,7 @@ class VccSettingTab extends PluginSettingTab {
       .setDesc(T('全部清零。之后所有内容都会被当成新的，重新收一遍到白板。', 'Wipes everything. All content is then treated as new and collected again.'))
       .addButton((b) =>
         b.setButtonText(T('清空', 'Clear')).onClick(async () => {
-          this.plugin.settings.synced = { douyin: [], bilibili: [], xhs: [] };
+          this.plugin.settings.synced = emptyByPlatform();
           await this.plugin.saveSettings();
           new Notice('已清空');
           this.display();
@@ -1991,8 +2026,8 @@ module.exports = class VideoCardCollector extends Plugin {
         color: String(r.color || '5'),
         enabled: r.enabled !== false,
       }));
-    if (!this.settings.synced) this.settings.synced = { douyin: [], bilibili: [], xhs: [] };
-    for (const k of ['douyin', 'bilibili', 'xhs']) {
+    if (!this.settings.synced) this.settings.synced = emptyByPlatform();
+    for (const k of PLATFORMS) {
       if (!Array.isArray(this.settings.synced[k])) this.settings.synced[k] = [];
     }
 
@@ -2045,10 +2080,7 @@ module.exports = class VideoCardCollector extends Plugin {
      其余全丢掉——这样你在白板里删掉的卡片，下次刷到能重新收回来，
      又不用清空全部记录导致所有旧内容重抓一遍。 */
   async rebuildSynced() {
-    const before =
-      (this.settings.synced.douyin || []).length +
-      (this.settings.synced.bilibili || []).length +
-      (this.settings.synced.xhs || []).length;
+    const before = countSynced(this.settings.synced);
 
     let files = [];
     try {
@@ -2057,8 +2089,8 @@ module.exports = class VideoCardCollector extends Plugin {
       files = [];
     }
 
-    const merged = { douyin: [], bilibili: [], xhs: [] };
-    const seen = { douyin: new Set(), bilibili: new Set(), xhs: new Set() };
+    const merged = emptyByPlatform();
+    const seen = emptyByPlatform(() => new Set());
     let scanned = 0;
 
     for (const f of files) {
@@ -2070,7 +2102,7 @@ module.exports = class VideoCardCollector extends Plugin {
       }
       scanned++;
       const got = extractIdsFromCanvas(json);
-      for (const k of ['douyin', 'bilibili', 'xhs']) {
+      for (const k of PLATFORMS) {
         for (const id of got[k]) {
           if (seen[k].has(id)) continue;
           seen[k].add(id);
@@ -2082,7 +2114,7 @@ module.exports = class VideoCardCollector extends Plugin {
     this.settings.synced = merged;
     await this.saveSettings();
 
-    const after = merged.douyin.length + merged.bilibili.length + merged.xhs.length;
+    const after = countSynced(merged);
     return { before, after, canvases: scanned };
   }
 
@@ -2140,6 +2172,8 @@ module.exports = class VideoCardCollector extends Plugin {
       this.queue.set(key, {
         id: String(raw.id),
         platform: raw.platform,
+        /* 扩展标出来的内容形态：text = 纯文字（没有封面可取），media = 带图 */
+        kind: String(raw.kind || ''),
         title: String(raw.title || '').slice(0, 300),
         author: String(raw.author || '').slice(0, 80),
         cover,

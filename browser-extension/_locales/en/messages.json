@@ -1,7 +1,7 @@
 {
-  "extensionName": { "message": "Social Favboard" },
+  "extensionName": { "message": "Social Favboard · More Platforms" },
   "extensionDescription": {
-    "message": "Reads your Douyin, Bilibili and Xiaohongshu saves and hands them to an Obsidian plugin as cards. No extra requests."
+    "message": "Reads your Douyin, Bilibili, Xiaohongshu, YouTube, TikTok and X saves and hands them to an Obsidian plugin as cards. No extra requests."
   },
 
   "statusChecking": { "message": "Checking Obsidian…" },
@@ -26,7 +26,7 @@
     "message": "This only re-sends stuck items to the Obsidian plugin; it does not create cards. Writing to the canvas is controlled by the plugin's auto-write setting or its Write now button."
   },
   "hintUsage": {
-    "message": "Open your Liked or Saved page on Douyin, Bilibili or Xiaohongshu and scroll normally — items are collected automatically."
+    "message": "Open your Liked or Saved page on Douyin, Bilibili, Xiaohongshu, YouTube, TikTok or X and scroll normally — items are collected automatically."
   },
 
   "msgPaused": { "message": "Paused — all tabs stopped collecting" },
@@ -47,6 +47,10 @@
   "lastXhsNoToken": { "message": "Xiaohongshu · token missing ✗" },
   "lastDouyinOk": { "message": "Douyin · OK" },
   "lastBiliOk": { "message": "Bilibili · OK" },
+  "lastYoutubeOk": { "message": "YouTube · OK" },
+  "lastTiktokOk": { "message": "TikTok · OK" },
+  "lastXText": { "message": "X · text only (no cover)" },
+  "lastXOk": { "message": "X · OK" },
 
   "errNoPlugin": { "message": "Obsidian plugin not found — make sure it is enabled" },
   "errBadToken": { "message": "Pairing token mismatch — reopen the Obsidian plugin" },
