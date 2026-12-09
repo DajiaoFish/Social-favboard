@@ -469,6 +469,8 @@ Coverage: port communication, token validation, CORS preflight, response parsing
 
 ## About the author
 
+If this project helped you, a star would be appreciated — and feel free to share it on whatever you post to, so others looking for something like this can find it.
+
 I built this because my own saves had turned into a mess. Tips and notes go on [Xiaohongshu](https://www.xiaohongshu.com/user/profile/69c8e4c90000000033025686).
 
 Email: `mcrugenp123 [at] outlook.com`
