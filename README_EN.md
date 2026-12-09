@@ -471,7 +471,7 @@ Coverage: port communication, token validation, CORS preflight, response parsing
 
 I built this because my own saves had turned into a mess. Tips and notes go on [Xiaohongshu](https://www.xiaohongshu.com/user/profile/69c8e4c90000000033025686).
 
-Email: `mcrugenp123 [at] outlook.com` — swap `[at]` for `@` and you have the real address. If you'd rather not sign up for GitHub or join a group, just write.
+Email: `mcrugenp123 [at] outlook.com`
 
 For questions there's a QQ group — Chinese-language, so it's mostly for readers of the Chinese README: **1135633210**. If your report can be an [issue](https://github.com/DajiaoFish/Social-favboard/issues), prefer the issue; others can find it later.
 

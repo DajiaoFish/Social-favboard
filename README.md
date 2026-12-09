@@ -467,7 +467,7 @@ npm test        # 跑 203 项测试（用 Node 内置 vm 模拟浏览器与 Obsi
 
 收藏夹乱了很久，干脆自己做了一个。使用技巧和踩坑记录发在[小红书](https://www.xiaohongshu.com/user/profile/69c8e4c90000000033025686)。
 
-邮箱：`mcrugenp123 [at] outlook.com` —— 不想开 GitHub 账号、也不想进群的，直接发邮件也行（把 `[at]` 换成 `@` 就是真地址）。
+邮箱：`mcrugenp123 [at] outlook.com`
 
 用着有问题、或者想直接问，可以进 QQ 群 **1135633210**。能写成 [Issue](https://github.com/DajiaoFish/Social-favboard/issues) 的尽量写成 Issue —— 那样别人也搜得到，不用在群里重复问。
 
