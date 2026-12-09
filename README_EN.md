@@ -139,30 +139,48 @@ Two parallel sources, so if one breaks the other still works:
 - Obsidian **desktop** (1.4.0+). The plugin opens a local port through Node's `http` module, so it only runs on a computer. Boards you've already written open fine on mobile — pan, drag, tap a card — you just can't collect there.
 - A Chromium-based browser (111+): Edge / Chrome / Brave / Vivaldi, etc.
 
-### Step 1: Install the Obsidian plugin
+### Option 1: Install from the official stores (recommended)
 
-1. Download this repo (top-right `Code` → `Download ZIP`, or `git clone`)
-2. Open your vault folder. On Windows `.obsidian` is a **hidden folder** — typing the path into the address bar works best
-3. Copy the whole `social-favboard` folder from the repo into:
+Both halves are listed now — two clicks each, no code involved.
 
+**Plugin**
+
+1. Obsidian → Settings → **Community plugins** → **Browse**
+2. Search for `Social Favboard` → Install → Enable
+3. A film-strip icon 🎞 appears in the left sidebar
+
+The listing page, if you want a look first: [community.obsidian.md/plugins/social-favboard](https://community.obsidian.md/plugins/social-favboard)
+
+**Extension**
+
+1. Open the Edge Add-ons store: [microsoftedge.microsoft.com/addons](https://microsoftedge.microsoft.com/addons)
+2. Search for `Social Favboard` → Get → Add
+3. Click the puzzle-piece icon 🧩 in the toolbar and pin **Social Favboard**
+
+> **On Chrome / Brave / Vivaldi?**
+> The Microsoft store only installs into Edge. Use the extension steps under Option 2 instead — same package, loaded manually. The plugin can still come from the store.
+
+### Option 2: Install manually (non-Edge browsers, a pinned version, or offline)
+
+#### Plugin
+
+1. Grab `social-favboard-v2.0.0.zip` from [Releases](https://github.com/DajiaoFish/Social-favboard/releases) — or clone the repo and take the `social-favboard` folder
+2. Unzip it into your vault:
    ```
    <your vault>/.obsidian/plugins/social-favboard
    ```
+   On Windows `.obsidian` is a **hidden folder** — typing the path into the address bar works best. The final structure should be `.obsidian/plugins/social-favboard/main.js` — **don't nest an extra folder level**.
+3. Restart Obsidian → Settings → **Community plugins** → turn off Restricted mode
+4. Find **Social Favboard** under Installed plugins and toggle it on
 
-   The final structure should be `.obsidian/plugins/social-favboard/main.js` — **don't nest an extra folder level**.
+#### Extension
 
-4. Restart Obsidian → Settings → **Community plugins** → turn off Restricted mode
-5. Find **Social Favboard** under Installed plugins and toggle it on
-6. A film-strip icon 🎞 appears in the left sidebar
-
-### Step 2: Install the browser extension
-
-1. Copy the `browser-extension` folder to **a permanent location** (e.g. `D:\Tools\social-favboard-extension`). **Don't leave it in Downloads** — clearing the downloads folder breaks the extension.
+1. Grab `Social-Favboard-extension-v2.0.0.zip` from [Releases](https://github.com/DajiaoFish/Social-favboard/releases) and unzip it to **a permanent location** (e.g. `D:\Tools\social-favboard-extension`). **Don't leave it in Downloads** — clearing the downloads folder breaks the extension.
 2. In the browser address bar, enter:
    - Edge: `edge://extensions`
    - Chrome: `chrome://extensions`
 3. Turn on **Developer mode**
-4. Click **Load unpacked** → select the `browser-extension` folder (**the folder itself, not the files inside**)
+4. Click **Load unpacked** → select the folder you just unzipped (**the folder itself, not the files inside**)
 5. Click the puzzle-piece icon 🧩 in the toolbar and pin **Social Favboard**
 
 > **Can't find the Developer mode toggle?**
@@ -177,7 +195,7 @@ Two parallel sources, so if one breaks the other still works:
 
 > **Firefox users**: Firefox doesn't allow permanently installing unsigned extensions — use `about:debugging#/runtime/this-firefox` → "Load Temporary Add-on" and pick `manifest.json` (it disappears when the browser closes). For full steps and how to sign an `.xpi` for permanent install, see the Firefox section in [docs/INSTALL_EN.md](docs/INSTALL_EN.md).
 
-### Step 3: Configure
+### Last step: configure
 
 In Obsidian: Settings → Community plugins → Social Favboard:
 
@@ -448,6 +466,14 @@ Coverage: port communication, token validation, CORS preflight, response parsing
 
 - Plugin → copy `main.js` to the vault's plugin folder, toggle the plugin off and on in Obsidian
 - Extension → hit the refresh arrow on `edge://extensions`, **and close old tabs**
+
+## About the author
+
+I built this because my own saves had turned into a mess. Tips and notes go on [Xiaohongshu](https://www.xiaohongshu.com/user/profile/69c8e4c90000000033025686).
+
+Email: `mcrugenp123 [at] outlook.com` — swap `[at]` for `@` and you have the real address. If you'd rather not sign up for GitHub or join a group, just write.
+
+For questions there's a QQ group — Chinese-language, so it's mostly for readers of the Chinese README: **1135633210**. If your report can be an [issue](https://github.com/DajiaoFish/Social-favboard/issues), prefer the issue; others can find it later.
 
 ## License
 

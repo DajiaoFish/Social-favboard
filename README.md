@@ -138,27 +138,48 @@
 - Obsidian **桌面版**（1.4.0+）。插件用 Node 的 `http` 模块起本地端口，只在电脑上运行；已经写好的白板可以在手机端打开、拖动、点卡片跳转，只是不能在手机上采集。
 - Edge / Chrome / Brave / Vivaldi 等 Chromium 内核浏览器（111+）
 
-### 第一步：安装 Obsidian 插件
+### 方式一：从官方商店安装（推荐）
 
-1. 下载本仓库（右上角 `Code` → `Download ZIP`，或 `git clone`）
-2. 打开你的 vault 目录。Windows 下 `.obsidian` 是**隐藏文件夹**，建议在地址栏直接输路径
-3. 把仓库里的 `social-favboard` 整个文件夹，复制到：
+两个部件都已经上架，各点一次就行，不用碰代码。
+
+**插件**
+
+1. Obsidian 设置 → **第三方插件** → **浏览**
+2. 搜索 `Social Favboard` → 安装 → 启用
+3. 左侧栏出现胶片图标 🎞
+
+商店里的页面（装之前可以先看一眼）：[community.obsidian.md/plugins/social-favboard](https://community.obsidian.md/plugins/social-favboard)
+
+**扩展**
+
+1. 打开 Edge 加载项商店：[microsoftedge.microsoft.com/addons](https://microsoftedge.microsoft.com/addons)
+2. 搜索 `Social Favboard` → 获取 → 添加
+3. 点工具栏的拼图图标 🧩，把 **Social Favboard** 固定出来
+
+> **用 Chrome / Brave / Vivaldi？**
+> 微软商店的扩展只能在 Edge 里一键安装。这几个浏览器请走方式二的「扩展」部分，用同一份文件夹手动加载；插件仍然可以从商店装。
+
+### 方式二：手动安装（非 Edge 浏览器、想固定某个版本、或离线）
+
+#### 插件
+
+1. 到 [Releases](https://github.com/DajiaoFish/Social-favboard/releases) 下载 `social-favboard-v2.0.0.zip`（也可以克隆整个仓库，取里面的 `social-favboard` 文件夹）
+2. 解压到你的 vault 里：
    ```
    <你的 vault>/.obsidian/plugins/social-favboard
    ```
-   最终结构应该是 `.obsidian/plugins/social-favboard/main.js` 这样，**不要多套一层文件夹**。
-4. 重开 Obsidian → 设置 → **第三方插件** → 关闭「安全模式」
-5. 在「已安装插件」里找到 **Social Favboard**，打开开关
-6. 左侧栏会出现一个胶片图标 🎞
+   Windows 下 `.obsidian` 是**隐藏文件夹**，建议在地址栏直接输路径。最终结构应该是 `.obsidian/plugins/social-favboard/main.js` 这样，**不要多套一层文件夹**。
+3. 重开 Obsidian → 设置 → **第三方插件** → 关闭「安全模式」
+4. 在「已安装插件」里找到 **Social Favboard**，打开开关
 
-### 第二步：安装浏览器扩展
+#### 扩展
 
-1. 把仓库里的 `browser-extension` 文件夹**复制到一个固定位置**（比如 `D:\Tools\social-favboard-extension`）。**别放在下载目录**，清空下载文件夹扩展就失效了。
+1. 到 [Releases](https://github.com/DajiaoFish/Social-favboard/releases) 下载 `Social-Favboard-extension-v2.0.0.zip`，解压到一个**固定位置**（比如 `D:\Tools\social-favboard-extension`）。**别放在下载目录**，清空下载文件夹扩展就失效了。
 2. 浏览器地址栏输入：
    - Edge：`edge://extensions`
    - Chrome：`chrome://extensions`
 3. 打开「**开发者模式**」
-4. 点「**加载解压缩的扩展**」→ 选中 `browser-extension` 文件夹（**选文件夹本身，不是里面的文件**）
+4. 点「**加载解压缩的扩展**」→ 选中刚解压的那个文件夹（**选文件夹本身，不是里面的文件**）
 5. 点工具栏的拼图图标 🧩，把 **Social Favboard** 固定出来
 
 > **找不到「开发者模式」开关？**  
@@ -173,7 +194,7 @@
 
 > **Firefox 用户**：Firefox 不允许永久安装未签名扩展，只能用 `about:debugging#/runtime/this-firefox` → 「临时载入附加组件」选 `manifest.json`（关掉浏览器后失效）。完整步骤、以及怎么签名成 `.xpi` 给普通用户永久安装，见 [安装教程.md](安装教程.md) 的「Firefox 用户怎么装」。
 
-### 第三步：配置
+### 最后一步：配置
 
 在 Obsidian 设置 → 第三方插件 → Social Favboard：
 
@@ -441,6 +462,14 @@ npm test        # 跑 203 项测试（用 Node 内置 vm 模拟浏览器与 Obsi
 
 - 插件 → 复制 `main.js` 到 vault 的插件目录，Obsidian 里关掉再打开
 - 扩展 → `edge://extensions` 点刷新箭头，**并关掉旧标签页**
+
+## 关于作者
+
+收藏夹乱了很久，干脆自己做了一个。使用技巧和踩坑记录发在[小红书](https://www.xiaohongshu.com/user/profile/69c8e4c90000000033025686)。
+
+邮箱：`mcrugenp123 [at] outlook.com` —— 不想开 GitHub 账号、也不想进群的，直接发邮件也行（把 `[at]` 换成 `@` 就是真地址）。
+
+用着有问题、或者想直接问，可以进 QQ 群 **1135633210**。能写成 [Issue](https://github.com/DajiaoFish/Social-favboard/issues) 的尽量写成 Issue —— 那样别人也搜得到，不用在群里重复问。
 
 ## License
 
