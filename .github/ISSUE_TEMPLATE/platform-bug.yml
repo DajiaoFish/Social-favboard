@@ -1,0 +1,112 @@
+name: 平台采集问题
+description: 油管 / TikTok / X 采集时漏读、空白、封面缺失、链接跳错
+title: "[平台] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        谢谢帮忙测试。这张表只问必要的信息，不用懂技术也能填完。
+
+        **两点提醒**
+        - 不要贴收藏页的完整网址（有些地址带一次性 token，贴出来等于泄露登录态）
+        - 截图请把账号名、头像打码
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: 哪个平台
+      options:
+        - 油管 YouTube
+        - TikTok
+        - X
+        - 其他平台（抖音 / B站 / 小红书）
+    validations:
+      required: true
+
+  - type: dropdown
+    id: page
+    attributes:
+      label: 你当时在哪个页面
+      options:
+        - 油管「稍后观看」
+        - 油管「喜欢的视频」
+        - TikTok 收藏
+        - TikTok 点赞
+        - X 书签
+        - X 喜欢
+        - 其他
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: symptom
+    attributes:
+      label: 具体是什么现象（可以多选）
+      options:
+        - label: 完全没反应，一条卡片都不出现
+        - label: 只读到最前面几条就停了
+        - label: 滑到底了，卡片没跟上
+        - label: 刷新之后一条都读不到
+        - label: 有卡片，但封面是空的
+        - label: 卡片点进去跳到别的视频 / 别的帖子
+        - label: 卡片上的标题或作者不对
+        - label: 其他（写在下面「复现步骤」里）
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 从打开页面开始，写清楚你做了什么、哪一步开始不对
+      placeholder: |
+        1. 打开 TikTok 收藏页，往下滑
+        2. 滑到大约第 40 条时，白板上不再出现新卡片
+        3. 刷新页面重新滑，还是一样卡在第 40 条左右
+    validations:
+      required: true
+
+  - type: input
+    id: browser
+    attributes:
+      label: 浏览器和版本
+      placeholder: Edge 131 / Chrome 131
+    validations:
+      required: true
+
+  - type: input
+    id: ext_version
+    attributes:
+      label: 扩展版本
+      description: 在 edge://extensions 或 chrome://extensions 里看 Social Favboard 的版本号
+      placeholder: 2.0.0
+    validations:
+      required: true
+
+  - type: input
+    id: plugin_version
+    attributes:
+      label: Obsidian 插件版本
+      description: Obsidian 设置 → 第三方插件 → 已安装插件，看 Social Favboard 那一行的版本号
+      placeholder: 2.0.0
+    validations:
+      required: true
+
+  - type: textarea
+    id: errors
+    attributes:
+      label: 有没有报错信息（可选）
+      description: 在扩展的 Service Worker 控制台里能看到红字；有就贴文本，不用截图
+      render: shell
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 提交前确认
+      options:
+        - label: Obsidian 是打开的状态，扩展是启用状态
+          required: true
+        - label: 插件设置里「连接状态」显示已配对（如果不是，请先在反馈里说明）
+          required: false

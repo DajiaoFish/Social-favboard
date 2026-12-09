@@ -1,8 +1,24 @@
-# Social Favboard · Favorites Board
+<h1 align="center">Social Favboard · Favorites Board</h1>
 
-**English** | [简体中文](README.md)
+<p align="center"><b>Six platforms' saves, laid out on one Obsidian canvas you can connect freely</b></p>
 
-**Control your saved videos on a 2D plane** — bulk-import your favorites from YouTube (Watch Later / Liked videos), TikTok (favorites / likes), X (bookmarks / likes), Douyin (likes / collections), Bilibili favorites folders and Watch Later, and Xiaohongshu (collected / liked) onto an Obsidian Canvas board, each item becoming a card that carries its cover, title, author, duration and original link. Reposition, categorize and group them the way you would arrange physical photos on a desk, then assemble them into a video mind map.
+<p align="center">
+  <a href="#real-world-results">Results</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#installation">Install</a> ·
+  <a href="#usage">Usage</a> ·
+  <a href="#faq">FAQ</a> ·
+  <a href="README.md">简体中文</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/DajiaoFish/Social-favboard/releases/latest"><img src="https://img.shields.io/github/v/release/DajiaoFish/Social-favboard?label=release&color=blue" alt="release"></a>
+  <img src="https://img.shields.io/badge/platforms-6-informational" alt="platforms">
+  <img src="https://img.shields.io/github/stars/DajiaoFish/Social-favboard?label=stars&color=yellow" alt="stars">
+  <img src="https://img.shields.io/github/license/DajiaoFish/Social-favboard?label=license&color=lightgrey" alt="license">
+</p>
+
+**Control your saved videos on a 2D plane** — the videos and posts you've liked or saved on YouTube, TikTok, X, Douyin, Bilibili and Xiaohongshu are written straight onto an Obsidian canvas, each carrying its cover, title, author, duration and original link. Content from different platforms shares one plane, where you can place it, connect it, sort it into categories, link it and group it however you like, the way you'd arrange photos on a desk — until it becomes an inspiration library, a wall of raw material, or a mind map. Tap a card and it opens the original video — or the original post — and you're watching it.
 
 **No manual link-by-link copying.** The favorites list is captured directly from the page as you scroll, and every entry is rendered as a visual card — cover plus metadata.
 
@@ -33,6 +49,25 @@ If you would rather not sort anything by hand, the plugin groups cards by keywor
 | **Data path** | Browser to local Obsidian only; the extension issues no requests to any platform |
 
 Install the plugin, install the browser extension, then open your favorites page and scroll. Detailed steps: [Installation](#installation).
+
+## Support status: three platforms still need real-world testing
+
+| Platform | Status |
+| --- | --- |
+| Douyin / Bilibili / Xiaohongshu | Used daily by the author, stable |
+| YouTube / TikTok / X | Added in 2.0, **not yet tested widely** |
+
+The last three arrived in 2.0 and have only been checked on a limited set of accounts and networks. If you run into any of these while collecting — **cards stop appearing before the end of the list, nothing loads after a refresh, cards appear but the cover is blank, a card opens the wrong video** — that is exactly what we need to hear about.
+
+If you're willing to help, walk through these four steps and then [open an issue](https://github.com/DajiaoFish/Social-favboard/issues/new?template=platform-bug.yml); the form will tell you what to fill in:
+
+1. Open your collection page, scroll slowly to the very bottom, and see whether cards keep up
+2. Refresh the page and scroll again from the top — check for gaps in the middle
+3. Click two or three cards and confirm each opens the item it represents
+4. If you can, try once more with another account or another network
+
+Please **don't paste the full URL of your collection page** (some addresses carry one-time tokens), and don't post screenshots showing account details.
+
 
 <p align="center">
   <img src="docs/architecture.svg" alt="How it works" width="100%">

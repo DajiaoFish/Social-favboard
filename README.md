@@ -1,10 +1,24 @@
-# Social Favboard · 收藏夹画板
+<h1 align="center">Social Favboard · 收藏夹画板</h1>
 
-|          |                         |
-| -------- | ----------------------- |
-| [English](README_EN.md) | **简体中文** |
+<p align="center"><b>六个平台的收藏，铺成一张可以自由连线的 Obsidian 白板</b></p>
 
-**在二维平面上控制你的收藏视频**——把社交媒体的收藏（油管「稍后观看 / 喜欢的视频」、TikTok「收藏 / 点赞」、X「书签 / 喜欢」、抖音「喜欢 / 收藏」、B站收藏夹与「稍后再看」、小红书「收藏 / 赞过」）连同封面、标题、作者、时长和原帖链接，批量导入 Obsidian 的可视化画板。像拖动桌面上的照片那样随意移动、分类、分组，搭出你自己的视频思维导图。
+<p align="center">
+  <a href="#实际效果">实际效果</a> ·
+  <a href="#工作原理">工作原理</a> ·
+  <a href="#安装">安装</a> ·
+  <a href="#使用">使用</a> ·
+  <a href="#常见问题">常见问题</a> ·
+  <a href="README_EN.md">English</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/DajiaoFish/Social-favboard/releases/latest"><img src="https://img.shields.io/github/v/release/DajiaoFish/Social-favboard?label=release&color=blue" alt="release"></a>
+  <img src="https://img.shields.io/badge/platforms-6-informational" alt="platforms">
+  <img src="https://img.shields.io/github/stars/DajiaoFish/Social-favboard?label=stars&color=yellow" alt="stars">
+  <img src="https://img.shields.io/github/license/DajiaoFish/Social-favboard?label=license&color=lightgrey" alt="license">
+</p>
+
+**在二维平面上控制你的收藏视频**——油管、TikTok、X、抖音、B站、小红书这些平台上你点过赞、收藏过的作品，连同封面、标题、作者、时长和原帖链接，跨平台写进 Obsidian 白板；不同平台的不同内容落在同一个二维平面上，摆放、连接、分类、连线、分组都随你，像拖动桌面上的照片那样，最后搭成自己的灵感库、一面素材墙，或者一张思维导图。点一下卡片就跳到原视频／原帖，点开直接看。
 
 无需手动逐条粘贴链接——自动读取网页收藏列表，打开收藏页往下滑就行，批量生成可视化的「封面 + 文本卡片」。
 
@@ -35,6 +49,24 @@
 | **数据走到哪**   | 只在你电脑上的浏览器与 Obsidian 之间走，扩展不发一条面向平台的请求 |
 
 装 Obsidian 插件 → 装浏览器扩展 → 打开收藏页往下滚。详细步骤见 [安装教程.md](安装教程.md)。
+
+## 支持状态：三个平台还在等实测
+
+| 平台 | 状态 |
+| --- | --- |
+| 抖音 / B站 / 小红书 | 作者本人长期在用，稳定 |
+| 油管 / TikTok / X | 2.0 新增，**尚未充分实测** |
+
+后面这三个是 2.0 才加的，作者只在有限的账号和网络环境下验证过。你实际用的时候如果碰到这几种情况——**滑到底了卡片没跟上、刷新后一条都读不出来、有卡片但封面是空的、点卡片跳到了别的视频**——都值得记下来，正是我们需要知道的。
+
+愿意帮忙的话，按这四步走一遍，然后到 [Issues 提一条反馈](https://github.com/DajiaoFish/Social-favboard/issues/new?template=platform-bug.yml)，表单会引导你填哪几项：
+
+1. 打开收藏页，慢慢往下滑到最底，看卡片是不是一路跟着出
+2. 刷新页面，从头再滑一遍，看会不会漏掉中间的
+3. 随便点两三张卡片，确认跳的是不是就是那一条原视频
+4. 有条件的话换一个账号、或换一个网络再试一遍
+
+反馈里请**不要贴收藏页的完整网址**（有些地址带一次性 token），也不要贴带账号信息的截图。
 
 <p align="center">  
   <img src="docs/architecture.svg" alt="工作原理" width="100%">  
