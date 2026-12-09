@@ -1,6 +1,6 @@
 # Social Favboard · Setup & Usage
 
-Turn your Douyin / Bilibili / Xiaohongshu / YouTube / TikTok / X likes and bookmarks into cards on an Obsidian board — you do the sorting by dragging.
+Turn your YouTube / TikTok / X / Douyin / Bilibili / Xiaohongshu likes and bookmarks into cards on an Obsidian board — you do the sorting by dragging.
 
 **English** | [中文版](../使用说明.md)
 
@@ -77,12 +77,12 @@ This exists to control request volume — syncing 2000 cards would fire hundreds
 
 | Platform | Where | Page pattern |
 |---|---|---|
-| Douyin | Avatar → **Likes / Collections** tab | URL starts with `/user/...` |
-| Bilibili | A favorites folder page, or **Watch Later** | URL contains `favlist`, or `/watchlater/` |
-| Xiaohongshu | Profile → **Collected** or **Liked** | URL is `/user/profile/...` followed by `collected` or `liked` |
 | YouTube | **Watch Later** or **Liked videos** | URL contains `list=WL` (Watch Later) or `list=LL` (Liked) |
 | TikTok | Profile → **Favorites** or **Liked** | URL contains `favorites` or `liked` |
 | X | **Bookmarks**, or your **Likes** | URL is `/i/bookmarks` or `/<user>/likes` |
+| Douyin | Avatar → **Likes / Collections** tab | URL starts with `/user/...` |
+| Bilibili | A favorites folder page, or **Watch Later** | URL contains `favlist`, or `/watchlater/` |
+| Xiaohongshu | Profile → **Collected** or **Liked** | URL is `/user/profile/...` followed by `collected` or `liked` |
 
 **Home pages, video pages and search pages are not collected** — those video links come from recommendation feeds and comment sections, not your favorites; capturing them would only add junk.
 

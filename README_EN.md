@@ -2,7 +2,7 @@
 
 **English** | [简体中文](README.md)
 
-**Control your saved videos on a 2D plane** — bulk-import your favorites from Douyin (likes / collections), Bilibili favorites folders and Watch Later, Xiaohongshu (collected / liked), YouTube (Watch Later / Liked videos), TikTok (favorites / likes) and X (bookmarks / likes) onto an Obsidian Canvas board, each item becoming a card that carries its cover, title, author, duration and original link. Reposition, categorize and group them the way you would arrange physical photos on a desk, then assemble them into a video mind map.
+**Control your saved videos on a 2D plane** — bulk-import your favorites from YouTube (Watch Later / Liked videos), TikTok (favorites / likes), X (bookmarks / likes), Douyin (likes / collections), Bilibili favorites folders and Watch Later, and Xiaohongshu (collected / liked) onto an Obsidian Canvas board, each item becoming a card that carries its cover, title, author, duration and original link. Reposition, categorize and group them the way you would arrange physical photos on a desk, then assemble them into a video mind map.
 
 **No manual link-by-link copying.** The favorites list is captured directly from the page as you scroll, and every entry is rendered as a visual card — cover plus metadata.
 
@@ -26,7 +26,7 @@ If you would rather not sort anything by hand, the plugin groups cards by keywor
 
 | | |
 | --- | --- |
-| **Platforms** | Douyin (likes / collections), Bilibili favorites and Watch Later, Xiaohongshu (collected / liked), YouTube (Watch Later / Liked videos), TikTok (favorites / likes), X (bookmarks / likes) |
+| **Platforms** | YouTube (Watch Later / Liked videos), TikTok (favorites / likes), X (bookmarks / likes), Douyin (likes / collections), Bilibili favorites and Watch Later, Xiaohongshu (collected / liked) |
 | **Card contents** | Cover, title, author, duration, capture date, original link — one click returns to the source |
 | **On click** | Opens the original video. No media is downloaded, no local storage consumed |
 | **Organization** | Manual placement, keyword frames, or AI-driven semantic layout |
@@ -163,12 +163,12 @@ In Obsidian: Settings → Community plugins → Social Favboard:
 
    | Platform | Where | URL pattern |
    |---|---|---|
-   | Douyin | Avatar → **Likes / Collections** | `/user/...` |
-   | Bilibili | A **favorites folder** or **Watch Later** | contains `favlist`, or `/watchlater/` |
-   | Xiaohongshu | Profile → **Collected** or **Liked** | `/user/profile/...` |
    | YouTube | **Watch Later** or **Liked videos** (both are playlists) | `playlist?list=WL` / `list=LL` |
    | TikTok | Profile → **Favorites** or **Liked** | `/favorites` / `/liked` |
    | X | **Bookmarks**, or your **Likes** | `/i/bookmarks` / `/<user>/likes` |
+   | Douyin | Avatar → **Likes / Collections** | `/user/...` |
+   | Bilibili | A **favorites folder** or **Watch Later** | contains `favlist`, or `/watchlater/` |
+   | Xiaohongshu | Profile → **Collected** or **Liked** | `/user/profile/...` |
 
 2. **Scroll down normally** — click nothing
 3. After a bit, check the board in Obsidian
@@ -288,7 +288,7 @@ Two more things to know: **tokens expire** after a few days, so tokened cards al
 Orange number = that many items haven't been delivered to Obsidian yet (usually Obsidian is closed or the plugin disabled; it auto-retries once opened). Gray `OFF` = collection paused. Nothing shown = all normal.
 
 **Scrolled a lot but the board stays empty**
-Check the icon number first: a number means items were captured but not delivered; no number means the page isn't in the collection whitelist — only collection **list pages** are collected: Douyin **Likes / Collections**, Bilibili **favorites folders** and **Watch Later**, Xiaohongshu **Collected / Liked**, YouTube **Watch Later** / **Liked videos** (or a self-made playlist), TikTok **Favorites** / **Liked**, X **Bookmarks** / **Likes**. Video detail pages, home pages, feeds and search pages are not.
+Check the icon number first: a number means items were captured but not delivered; no number means the page isn't in the collection whitelist — only collection **list pages** are collected: YouTube **Watch Later** / **Liked videos** (or a self-made playlist), TikTok **Favorites** / **Liked**, X **Bookmarks** / **Likes**, Douyin **Likes / Collections**, Bilibili **favorites folders** and **Watch Later**, Xiaohongshu **Collected / Liked**. Video detail pages, home pages, feeds and search pages are not.
 
 **Extension shows "Not connected"**
 Obsidian is closed or the plugin is disabled. Data stays buffered in the browser (up to 5000 items) and auto-delivers when Obsidian opens.
@@ -323,7 +323,7 @@ Only the currently open one is scanned; open each folder in turn.
 
 > **想支持更多平台（Instagram / Pinterest / Reddit…）？欢迎提交 PR！**
 
-Six platforms are supported right now: Douyin, Bilibili, Xiaohongshu, YouTube, TikTok and X. Instagram, Pinterest and Reddit are the obvious next candidates — if you want one, don't ask for permission: fork the repo, add it and open a pull request.
+Six platforms are supported right now: YouTube, TikTok, X, Douyin, Bilibili and Xiaohongshu. Instagram, Pinterest and Reddit are the obvious next candidates — if you want one, don't ask for permission: fork the repo, add it and open a pull request.
 
 The integration points are concentrated in `browser-extension/content.js`:
 
@@ -340,7 +340,7 @@ The Obsidian plugin needs four small additions per platform — a label, a refer
 
 ## Scope and caveats
 
-**This is an unofficial tool, not affiliated with Douyin, Bilibili, Xiaohongshu, YouTube, TikTok or X.**
+**This is an unofficial tool, not affiliated with YouTube, TikTok, X, Douyin, Bilibili or Xiaohongshu.**
 
 How it works, point by point:
 

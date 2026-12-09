@@ -1,5 +1,5 @@
 {
-  "extensionName": { "message": "Social Favboard 收藏板 · 多平台" },
+  "extensionName": { "message": "Social Favboard 收藏板" },
   "extensionDescription": {
     "message": "在你自己的浏览器里读取抖音 / B站 / 小红书 / 油管 / TikTok / X 的喜欢与收藏，发送给 Obsidian 插件整理成白板。不额外请求任何平台接口。"
   },

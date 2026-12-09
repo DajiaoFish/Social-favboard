@@ -1,7 +1,7 @@
 {
-  "extensionName": { "message": "Social Favboard · More Platforms" },
+  "extensionName": { "message": "Social Favboard" },
   "extensionDescription": {
-    "message": "Reads your Douyin, Bilibili, Xiaohongshu, YouTube, TikTok and X saves and hands them to an Obsidian plugin as cards. No extra requests."
+    "message": "Reads your Douyin, Bilibili, Xiaohongshu, YouTube, TikTok and X saves into an Obsidian board. No extra requests."
   },
 
   "statusChecking": { "message": "Checking Obsidian…" },
