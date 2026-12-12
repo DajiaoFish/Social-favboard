@@ -474,7 +474,53 @@ console.log('\n[4] 原有三平台没被改坏');
 }
 
 /* =========================================================
- * 五、容错
+ * 四之二、小红书的专辑（/board/<id>）
+ * 收藏页看不到已归进专辑的笔记，专辑页必须单独认。
+ * ========================================================= */
+console.log('\n[4b] 小红书专辑：/board/<id>');
+{
+  const { T, loc } = load('www.xiaohongshu.com', '/board/6b1ccb6e000000003100bab1', '?source=web_user_page');
+  check('专辑页通过页面闸门', T.PAGE_OK.xhs() === true, loc.pathname);
+
+  const board = T.parsePayload('https://edith.xiaohongshu.com/api/sns/web/v1/board/note_list?board_id=6b1ccb6e000000003100bab1', {
+    code: 0,
+    data: {
+      notes: [
+        { note_id: '65f0a1b2c3d4e5f607183001', display_title: '美术：明暗关系', cover: { url_default: 'http://sns-webpic-qc.xhscdn.com/b.jpg' }, user: { nickname: '大小角鱼' } },
+      ],
+    },
+  });
+  check('专辑解析出 1 条', board.length === 1, board.length);
+  check('专辑标题正确', board[0] && board[0].title === '美术：明暗关系');
+  check('专辑作者正确', board[0] && board[0].author === '大小角鱼');
+  check('专辑封面转 https', board[0] && board[0].cover.startsWith('https://'));
+
+  /* 接口把字段裹在 note_card 里也能收 */
+  const wrapped = T.parsePayload('https://edith.xiaohongshu.com/api/sns/web/v1/board/note_list', {
+    data: { items: [{ note_card: { note_id: '65f0a1b2c3d4e5f607183002', display_title: '裹一层', user: { nickname: '设计薯' } } }] },
+  });
+  check('note_card 包裹也能解析', wrapped.length === 1 && wrapped[0].title === '裹一层', wrapped.length);
+
+  /* 带 token 时，来源标记用 pc_board */
+  const withTok = T.parsePayload('https://edith.xiaohongshu.com/api/sns/web/v1/board/note_list', {
+    data: { notes: [{ note_id: '65f0a1b2c3d4e5f607183003', display_title: '有 token', xsec_token: 'TOK_BOARD' }] },
+  });
+  check('专辑 token 拼成 pc_board', withTok[0] && withTok[0].url.indexOf('xsec_source=pc_board') > 0, withTok[0] && withTok[0].url);
+
+  /* 专辑页之外不误收：笔记详情页路径不该过闸门 */
+  const { T: detail } = load('www.xiaohongshu.com', '/explore/65f0a1b2c3d4e5f607184000', '');
+  check('笔记详情页仍不采集', detail.PAGE_OK.xhs() === false);
+
+  /* 收藏页的解析结果不受影响 */
+  const { T: fav } = load('www.xiaohongshu.com', '/user/profile/abc/collected', '');
+  const f = fav.parsePayload('https://edith.xiaohongshu.com/api/sns/web/v1/user/collected', {
+    data: { notes: [{ note_id: '65f0a1b2c3d4e5f607185000', display_title: '收藏页', user: { nickname: '小红薯' } }] },
+  });
+  check('收藏页仍解析 1 条', f.length === 1, f.length);
+}
+
+/* =========================================================
+ * 四之三、专辑名：只取用户在平台上起的那个名字
  * ========================================================= */
 console.log('\n[5] 容错');
 {

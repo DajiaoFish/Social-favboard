@@ -59,7 +59,9 @@
   const PAGE_OK = {
     douyin: () => /^\/user\//i.test(location.pathname || ''),
     bilibili: () => /favlist|medialist|watchlater|toview/i.test(location.pathname || ''),
-    xhs: () => /\/user\/profile|collected|favorite|liked/i.test(location.pathname || ''),
+    /* 个人页的收藏 / 赞过，以及「专辑」页（/board/<id>，已分类的收藏）
+       专辑里的笔记只会走专辑页，收藏页看不到，所以这条路径必须认 */
+    xhs: () => /\/user\/profile|\/board\/|collected|favorite|liked/i.test(location.pathname || ''),
     /* 油管：只有带 list= 的播放列表页才收。WL=稍后观看，LL=喜欢的视频，PL/UU=自建列表 */
     youtube: () => /[?&]list=/i.test(location.search || ''),
     /* TikTok：只认收藏/点赞这两个页签，别人主页和推荐流一律不收 */
@@ -457,6 +459,44 @@
     return out;
   }
 
+  /* ---------- 小红书 ----------
+     一条笔记 → 一张卡片。收藏页、赞过页、专辑页三处的字段是同一套
+     （notes / items，每条带 note_id、display_title、cover、user），
+     解析只写一份，避免三份逻辑各自漂移。
+     有的接口会把字段裹在 note_card 里，这里统一往里让一层。 */
+  function xhsItemsFrom(d, url) {
+    const out = [];
+    const dd = d.data || d;
+    const list = dd.notes || dd.items || dd.note_list || [];
+    for (const it of list) {
+      if (!it) continue;
+      const card = it.note_card || it;
+      const id = it.note_id || it.id || card.note_id || card.id;
+      if (!id) continue;
+      const cover =
+        (card.cover && (card.cover.url_default || card.cover.url_pre || card.cover.url)) ||
+        (Array.isArray(card.image_list) && card.image_list[0] && card.image_list[0].url_default) ||
+        '';
+      const token = it.xsec_token || card.xsec_token || tokenMap.get(String(id)) || '';
+      /* 专辑页的 token 用 pc_board 取，和收藏页分开，免得服务端按来源校验 */
+      const source = /board/i.test(url) ? 'pc_board' : /collect/i.test(url) ? 'pc_collect' : 'pc_user';
+      out.push({
+        id: String(id),
+        platform: 'xhs',
+        title: String(card.display_title || card.title || it.display_title || it.title || '').trim().slice(0, 300),
+        author: (card.user && card.user.nickname) || (it.user && it.user.nickname) || '',
+        cover: String(cover).replace(/^http:/, 'https:'),
+        url: xhsUrl(String(id), '', token, source),
+        duration: 0,
+        tags: [].concat((card.note_card && card.note_card.tag_list) || card.tag_list || card.tags || it.tag_list || [])
+          .map((x) => (typeof x === 'string' ? x : x && x.name))
+          .filter(Boolean)
+          .slice(0, 10),
+      });
+    }
+    return out;
+  }
+
   function parsePayload(url, d) {
     const out = [];
     try {
@@ -521,33 +561,12 @@
           });
         }
       } else if (/note\/user_posted|user\/(collected|liked)|note\/feed|liked_list|collect_list|collected|liked/i.test(url)) {
-        const dd = d.data || d;
-        const list = dd.notes || dd.items || [];
-        for (const it of list) {
-          if (!it) continue;
-          const id = it.note_id || it.id;
-          if (!id) continue;
-          const cover =
-            (it.cover && (it.cover.url_default || it.cover.url_pre || it.cover.url)) ||
-            (Array.isArray(it.image_list) && it.image_list[0] && it.image_list[0].url_default) ||
-            '';
-          const token =
-            it.xsec_token ||
-            (it.note_card && it.note_card.xsec_token) ||
-            tokenMap.get(String(id)) ||
-            '';
-          const source = /collect/i.test(url) ? 'pc_collect' : 'pc_user';
-          out.push({
-            id: String(id),
-            platform: 'xhs',
-            title: String(it.display_title || it.title || '').trim().slice(0, 300),
-            author: (it.user && it.user.nickname) || '',
-            cover: String(cover).replace(/^http:/, 'https:'),
-            url: xhsUrl(String(id), '', token, source),
-            duration: 0,
-            tags: [].concat((it.note_card && it.note_card.tag_list) || it.tag_list || it.tags || []).map((x) => (typeof x === 'string' ? x : x && x.name)).filter(Boolean).slice(0, 10),
-          });
-        }
+        out.push.apply(out, xhsItemsFrom(d, url));
+      } else if (PLAT === 'xhs' && /board|note_list/i.test(url)) {
+        /* 小红书「专辑」（/board/<id>）：接口名不像收藏页那样固定，
+           路径或参数里带 board、或叫 note_list，就按同一套字段收。
+           专辑页上首页推荐、笔记详情用的不是这两种名字，不会误收。 */
+        out.push.apply(out, xhsItemsFrom(d, url));
       }
     } catch (e) {
       /* 单条格式异常不影响其它 */
@@ -907,6 +926,7 @@
     parseYouTube,
     parseTikTok,
     parseX,
+    xhsItemsFrom,
     pickTitle,
     pickAuthor,
     pickImage,
