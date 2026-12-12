@@ -14,6 +14,9 @@ desktop.ini
 *.bak
 tmp-*.txt
 
+# 发布产物（打包出来的扩展目录与 zip）
+dist/
+
 # === 用户数据，绝对不能进仓库 ===
 # Obsidian 插件运行时写出的配置（含「已同步」记录，即你的收藏 id 列表）
 **/data.json
