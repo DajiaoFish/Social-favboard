@@ -28,7 +28,14 @@ function localize() {
 
 localize();
 
+try {
+  $('ver').textContent = 'v' + (chrome.runtime.getManifest ? chrome.runtime.getManifest().version : '?');
+} catch (e) {
+  /* ignore */
+}
+
 let paused = false;
+let lastTotal = 0;
 
 function setMsg(text, isErr) {
   const el = $('msg');
@@ -57,6 +64,89 @@ $('toggle').addEventListener('click', () => {
   });
 });
 
+/* ---------- 最新 3 个视频 ---------- */
+const STATUS = {
+  queued: ['stQueued', 'warn'],
+  written: ['stWritten', 'ok'],
+  dup: ['stDup', 'gray'],
+  junk: ['stJunk', 'danger'],
+  pending: ['stPending', 'warn'],
+  error: ['stError', 'danger'],
+};
+
+function fmtDur(s) {
+  const n = Number(s) || 0;
+  if (!n) return '';
+  const m = Math.floor(n / 60);
+  const sec = Math.floor(n % 60);
+  return m + ':' + String(sec).padStart(2, '0');
+}
+
+function updateNote(total) {
+  $('listNote').textContent = total ? t('listNote', [String(total)]) : '';
+}
+
+function renderSeen(list) {
+  const box = $('list');
+  box.textContent = '';
+  const arr = Array.isArray(list) ? list : [];
+  const top = arr.slice(0, 3);
+
+  if (!top.length) {
+    const d = document.createElement('div');
+    d.className = 'empty';
+    d.textContent = t('listEmpty');
+    box.appendChild(d);
+    updateNote(lastTotal);
+    return;
+  }
+
+  for (const it of top) {
+    /* 只展示，不跳转：不用 <a>，没有 href，点击无反应 */
+    const a = document.createElement('div');
+    a.className = 'item';
+
+    const th = document.createElement('div');
+    th.className = 'thumb';
+    if (it.cover) {
+      const img = document.createElement('img');
+      img.src = it.cover;
+      img.alt = '';
+      img.addEventListener('error', () => img.remove());
+      th.appendChild(img);
+    }
+
+    const tx = document.createElement('div');
+    tx.className = 'tx';
+    const tt = document.createElement('p');
+    tt.className = 'tt';
+    tt.textContent = it.title || t('untitled');
+    const ms = document.createElement('p');
+    ms.className = 'ms';
+    ms.textContent =
+      [it.author, fmtDur(it.duration)].filter(Boolean).join(' · ') || String(it.platform || '');
+    tx.appendChild(tt);
+    tx.appendChild(ms);
+
+    const st = STATUS[it.status] || STATUS.pending;
+    const pill = document.createElement('span');
+    pill.className = 'pill ' + st[1];
+    pill.textContent = t(st[0]);
+
+    a.appendChild(th);
+    a.appendChild(tx);
+    a.appendChild(pill);
+    box.appendChild(a);
+  }
+  updateNote(Math.max(lastTotal, arr.length));
+}
+
+try {
+  chrome.storage.local.get({ sfbSeen: [] }, (st) => renderSeen(st && st.sfbSeen));
+} catch (e) {
+  renderSeen([]);
+}
+
 async function refresh() {
   chrome.runtime.sendMessage({ type: 'sfb-status' }, (res) => {
     if (chrome.runtime.lastError || !res) {
@@ -69,42 +159,38 @@ async function refresh() {
       ? t('statusConnected')
       : t('statusDisconnected');
     const pending = res.pending || 0;
-    $('pending').textContent = pending;
-    $('tally').textContent = res.tally || 0;
+    lastTotal = res.tally || 0;
+    $('tally').textContent = lastTotal;
+    $('queued').textContent = res.queued || 0;
+    $('written').textContent = res.written || 0;
+    $('dup').textContent = res.dup || 0;
+    $('junk').textContent = res.junk || 0;
     $('flush').disabled = pending === 0;
-    $('port').textContent = res.port ? '127.0.0.1:' + res.port : '—';
-  });
-
-  $('ver').textContent = 'v' + (chrome.runtime.getManifest ? chrome.runtime.getManifest().version : '?');
-
-  /* 自检：最近抓到的一条链接长什么样，小红书有没有带上 xsec_token */
-  chrome.storage.local.get('sfbLast', (st) => {
-    const raw = (st && st.sfbLast && st.sfbLast.url) || '';
-    const el = $('lastUrl');
-    if (!raw) {
-      el.textContent = '—';
-      el.title = '';
-      return;
-    }
-    if (/xiaohongshu\.com/.test(raw)) {
-      el.textContent = /xsec_token=/.test(raw) ? t('lastXhsOk') : t('lastXhsNoToken');
-    } else if (/douyin\.com/.test(raw)) {
-      el.textContent = t('lastDouyinOk');
-    } else if (/bilibili\.com/.test(raw)) {
-      el.textContent = t('lastBiliOk');
-    } else if (/youtube\.com/.test(raw)) {
-      el.textContent = t('lastYoutubeOk');
-    } else if (/tiktok\.com/.test(raw)) {
-      el.textContent = t('lastTiktokOk');
-    } else if (/(^|\.|\/\/)(x|twitter)\.com/.test(raw)) {
-      /* 纯文字推文没有封面，这里直接标出来，免得以为封面下载失败了 */
-      el.textContent = (st.sfbLast && st.sfbLast.kind === 'text') ? t('lastXText') : t('lastXOk');
-    } else {
-      el.textContent = raw.slice(0, 40);
-    }
-    el.title = raw;
+    updateNote(Math.max(lastTotal, 0));
   });
 }
+
+/* 清空本次采集：五项计数、最新列表、扩展暂存一起清掉，页面里重新开始一轮 */
+$('reset').addEventListener('click', () => {
+  setMsg(t('msgResetting'));
+  chrome.runtime.sendMessage({ type: 'sfb-reset' }, (res) => {
+    if (chrome.runtime.lastError || !res || !res.ok) {
+      setMsg(t('msgResetFailed'), true);
+      refresh();
+      return;
+    }
+    lastTotal = 0;
+    $('tally').textContent = '0';
+    $('queued').textContent = '0';
+    $('written').textContent = '0';
+    $('dup').textContent = '0';
+    $('junk').textContent = '0';
+    $('flush').disabled = true;
+    renderSeen([]);
+    setMsg(t('msgReset'));
+    refresh();
+  });
+});
 
 $('flush').addEventListener('click', () => {
   if ($('flush').disabled) return;
@@ -126,26 +212,30 @@ $('flush').addEventListener('click', () => {
   });
 });
 
-$('clear').addEventListener('click', () => {
-  chrome.runtime.sendMessage({ type: 'sfb-clear' }, () => {
-    setMsg(t('msgCleared'));
-    refresh();
-  });
-});
-
-/* 数字要「及时」：抓取一发生就更新，不等下一次轮询 */
+/* 数字和列表要「及时」：一有变化就更新，不等下一次轮询 */
 try {
   chrome.storage.onChanged.addListener((ch, area) => {
     if (area !== 'local' || !ch) return;
     if (ch.sfbTally) {
       const tt = ch.sfbTally.newValue || {};
-      $('tally').textContent = tt.n || 0;
+      lastTotal = tt.n || 0;
+      $('tally').textContent = lastTotal;
+      updateNote(Math.max(lastTotal, 0));
     }
     if (ch.sfbPending) {
       const arr = ch.sfbPending.newValue;
       const n = Array.isArray(arr) ? arr.length : 0;
-      $('pending').textContent = n;
       $('flush').disabled = n === 0;
+    }
+    if (ch.sfbSeen) {
+      renderSeen(ch.sfbSeen.newValue);
+    }
+    if (ch.sfbStats) {
+      const s = ch.sfbStats.newValue || {};
+      $('written').textContent = s.written || 0;
+      $('queued').textContent = Math.max(0, (s.queued || 0) - (s.written || 0));
+      $('dup').textContent = s.dup || 0;
+      $('junk').textContent = s.junk || 0;
     }
   });
 } catch (e) {

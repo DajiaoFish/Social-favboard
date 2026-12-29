@@ -73,6 +73,20 @@
   const seen = new Set();
   const pending = new Map();
 
+  /* 一次页面生命周期 = 一次采集。首次在收藏/喜欢页真的开始抓时告诉后台清零计数。 */
+  const SESSION_ID = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  let sessionAnnounced = false;
+  function announceSession() {
+    if (sessionAnnounced) return;
+    if (!PLAT || !PAGE_OK[PLAT] || !PAGE_OK[PLAT]()) return;
+    sessionAnnounced = true;
+    try {
+      chrome.runtime.sendMessage({ type: 'sfb-session', session: SESSION_ID });
+    } catch (e) {
+      /* 扩展上下文失效，忽略 */
+    }
+  }
+
   /* 总开关：paused = true 时彻底停止抓取（不扫描、不接收、不发送） */
   let paused = false;
 
@@ -154,7 +168,7 @@
   function bump(n) {
     if (!n) return;
     try {
-      chrome.runtime.sendMessage({ type: 'sfb-tally', n: n }, function () {
+      chrome.runtime.sendMessage({ type: 'sfb-tally', n: n, session: SESSION_ID }, function () {
         /* 后台没起来时会报 lastError，读一下消掉，免得控制台刷红字 */
         void chrome.runtime.lastError;
       });
@@ -185,6 +199,7 @@
   function add(item) {
     if (paused) return false;
     if (!item || !item.id) return false;
+    announceSession();
 
     const prev = pending.get(item.id);
     if (prev) {
@@ -705,6 +720,7 @@
 
     const pageOk = PAGE_OK[PLAT];
     if (pageOk && !pageOk()) return 0;
+    announceSession();
 
     const anchors = document.querySelectorAll('a[href]');
     let added = 0;
@@ -754,6 +770,7 @@
   let scanTimer = null;
   let flushTimer = null;
   let tickTimer = null;
+  let pokeTimer = null;
   let mo = null;
 
   function scheduleScan() {
@@ -817,10 +834,12 @@
     const items = Array.from(pending.values()).slice(0, 200);
     repairXhsUrls(items);
     try {
-      chrome.runtime.sendMessage({ type: 'sfb-items', items: items }, function (res) {
+      chrome.runtime.sendMessage({ type: 'sfb-items', items: items, session: SESSION_ID }, function (res) {
         if (chrome.runtime.lastError) return;
         if (res && res.ok) {
           for (const it of items) pending.delete(it.id);
+          /* 一次最多送 200 条；还有剩的接着排下一批，别让它们滞留在页面暂存里 */
+          if (pending.size) scheduleFlush();
         }
       });
     } catch (e) {
@@ -849,6 +868,18 @@
     }
     // 兜底：定时全扫一次
     tickTimer = setInterval(scheduleScan, 12000);
+    // 每 2.5 秒轻戳一次后台，让插件设置页能同步到最新采集清单
+    if (!pokeTimer) {
+      pokeTimer = setInterval(function () {
+        try {
+          chrome.runtime.sendMessage({ type: 'sfb-poke' }, function () {
+            void chrome.runtime.lastError;
+          });
+        } catch (e) {
+          /* ignore */
+        }
+      }, 2500);
+    }
   }
 
   /* 彻底停下：清掉所有定时器、断开 DOM 监听 */
@@ -918,6 +949,30 @@
       /* 没有 chrome API（比如测试环境），直接按开启处理 */
       boot();
     }
+  }
+
+  /* 弹窗里点「清空本次采集」：清掉本页已扫记录和未发送暂存，重新开始一轮采集 */
+  try {
+    chrome.runtime.onMessage.addListener(function (msg, sender, sendResponse) {
+      if (!msg || msg.type !== 'sfb-reset') return;
+      seen.clear();
+      pending.clear();
+      if (flushTimer) {
+        clearTimeout(flushTimer);
+        flushTimer = null;
+      }
+      sessionAnnounced = false;
+      announceSession();
+      scheduleScan();
+      try {
+        sendResponse({ ok: true });
+      } catch (e) {
+        /* ignore */
+      }
+      return true;
+    });
+  } catch (e) {
+    /* 没有 chrome API（测试环境），忽略 */
   }
 
   // 调试出口：方便在控制台核对解析结果，也用于自动化测试

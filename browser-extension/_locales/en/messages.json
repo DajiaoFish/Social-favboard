@@ -20,7 +20,31 @@
   "labelLastUrl": { "message": "Latest usable link" },
   "labelVersion": { "message": "Version" },
 
+  "statsTitle": { "message": "This collection" },
+  "statsReset": { "message": "Resets on the next collection" },
+  "labelSeen": { "message": "Collected" },
+  "labelQueued": { "message": "To write" },
+  "labelWritten": { "message": "Written" },
+  "labelDup": { "message": "Already saved" },
+  "labelJunk": { "message": "Blocked" },
+  "listTitle": { "message": "Latest 3 videos" },
+  "listEmpty": { "message": "Nothing seen yet — open your saved page and scroll" },
+  "listNote": {
+    "message": "Showing latest 3 of $COUNT$. Writing to the canvas happens in the Obsidian plugin.",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "untitled": { "message": "(untitled)" },
+  "stQueued": { "message": "To write" },
+  "stWritten": { "message": "Written" },
+  "stDup": { "message": "Already saved" },
+  "stJunk": { "message": "Blocked" },
+  "stPending": { "message": "Queued to send" },
+  "stError": { "message": "Not sent" },
+
   "btnRetry": { "message": "Retry queued items" },
+  "btnResetSession": { "message": "Clear this collection (start over)" },
   "btnClear": { "message": "Clear queue" },
   "hintFlush": {
     "message": "This only re-sends stuck items to the Obsidian plugin; it does not create cards. Writing to the canvas is controlled by the plugin's auto-write setting or its Write now button."
@@ -35,6 +59,9 @@
   "msgSendFailed": { "message": "Send failed" },
   "msgNothingToRetry": { "message": "Nothing queued — no need to retry" },
   "msgCleared": { "message": "Queue cleared" },
+  "msgResetting": { "message": "Clearing…" },
+  "msgReset": { "message": "Cleared this collection — next round started" },
+  "msgResetFailed": { "message": "Clear failed" },
   "msgSent": {
     "message": "Delivered $COUNT$, $LEFT$ left. Write to canvas from the plugin panel.",
     "placeholders": {

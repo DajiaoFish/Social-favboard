@@ -5,7 +5,7 @@
 <style>
   * { box-sizing: border-box; }
   body {
-    width: 288px;
+    width: 300px;
     margin: 0;
     padding: 14px 16px 16px;
     font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
@@ -13,17 +13,13 @@
     color: #2c2c2a;
     background: #fff;
   }
-  h1 { font-size: 14px; font-weight: 500; margin: 0 0 12px; }
+  .head { display: flex; align-items: baseline; justify-content: space-between; margin: 0 0 10px; }
+  h1 { font-size: 14px; font-weight: 500; margin: 0; }
+  .ver { font-size: 11px; color: #888780; }
   .status { display: flex; align-items: center; gap: 7px; margin-bottom: 12px; }
   .dot { width: 8px; height: 8px; border-radius: 50%; background: #b4b2a9; flex: none; }
   .dot.on { background: #1d9e75; }
   .dot.off { background: #e24b4a; }
-  .row {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 6px 0; border-top: 1px solid #f1efe8;
-  }
-  .row span { color: #888780; font-size: 12px; }
-  .row b { font-weight: 500; }
   button {
     width: 100%; padding: 8px; margin-top: 8px; border: none; border-radius: 7px;
     font-size: 13px; font-family: inherit; cursor: pointer;
@@ -58,12 +54,62 @@
   button.power.paused:hover { background: #8c2424; }
   button.power.paused::before { background: #f7d9d9; }
   .powerHint {
-    margin: 0 0 10px; color: #888780; font-size: 11.5px; text-align: center;
+    margin: 0 0 12px; color: #888780; font-size: 11.5px; text-align: center;
   }
+
+  /* 本次采集：五项计数 */
+  .statsHead { display: flex; align-items: baseline; justify-content: space-between; margin: 0 0 6px; }
+  .statsHead b { font-size: 12px; font-weight: 500; color: #5f5e5a; }
+  .statsHead span { font-size: 11px; color: #888780; }
+  .stats {
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+    background: #f1efe8; border-radius: 8px; padding: 8px 2px; margin: 0 0 12px;
+  }
+  .stat { text-align: center; min-width: 0; }
+  .stat b { display: block; font-size: 15px; font-weight: 500; line-height: 1.3; color: #2c2c2a; }
+  .stat span { display: block; font-size: 11px; color: #888780; margin-top: 1px; white-space: nowrap; }
+  .stat.warn b { color: #a66a12; }
+  .stat.ok b { color: #1d7a5a; }
+  .stat.danger b { color: #a32d2d; }
+
+  /* 最新 3 条（只展示，不跳转） */
+  .sect { font-size: 11.5px; color: #888780; margin: 0 0 2px; }
+  .list { display: flex; flex-direction: column; }
+  .item {
+    display: flex; gap: 10px; align-items: center;
+    padding: 9px 0; border-top: 1px solid #f1efe8;
+  }
+  .thumb {
+    width: 48px; height: 36px; border-radius: 5px; flex: none;
+    background: #f1efe8; overflow: hidden; position: relative;
+  }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tx { min-width: 0; flex: 1; }
+  .tt {
+    font-size: 13px; font-weight: 500; line-height: 1.4; margin: 0;
+    overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  }
+  .ms {
+    font-size: 11.5px; color: #888780; margin: 2px 0 0;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .pill {
+    font-size: 11.5px; padding: 2px 8px; border-radius: 999px;
+    white-space: nowrap; flex: none;
+  }
+  .pill.warn { background: #fdf3e1; color: #a66a12; }
+  .pill.ok { background: #e3f3ec; color: #1d7a5a; }
+  .pill.gray { background: #f1efe8; color: #6b6a64; }
+  .pill.danger { background: #fbe9e9; color: #a32d2d; }
+  .empty { padding: 12px 0; color: #888780; font-size: 12px; border-top: 1px solid #f1efe8; }
+  .note { margin: 8px 0 0; font-size: 11.5px; color: #888780; line-height: 1.6; }
 </style>
 </head>
 <body>
-  <h1>Social Favboard</h1>
+  <div class="head">
+    <h1>Social Favboard</h1>
+    <span class="ver" id="ver"></span>
+  </div>
 
   <div class="status">
     <span class="dot" id="dot"></span>
@@ -73,14 +119,25 @@
   <button id="toggle" class="power" data-i18n="btnPause">暂停收集</button>
   <p class="powerHint" id="powerHint" data-i18n="hintCollecting">正在收集，滚动页面时自动抓取</p>
 
-  <div class="row"><span data-i18n="labelTally">本次已抓取</span><b id="tally">0</b></div>
-  <div class="row"><span data-i18n="labelPending">暂存待发送</span><b id="pending">0</b></div>
-  <div class="row"><span data-i18n="labelPort">本地端口</span><b id="port">—</b></div>
-  <div class="row"><span data-i18n="labelLastUrl">最近一条可用链接</span><b id="lastUrl" style="font-size:10.5px;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">—</b></div>
-  <div class="row"><span data-i18n="labelVersion">版本</span><b id="ver">—</b></div>
+  <div class="statsHead">
+    <b data-i18n="statsTitle">本次采集</b>
+    <span data-i18n="statsReset">下次重新采集时清零</span>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="tally">0</b><span data-i18n="labelSeen">已采集</span></div>
+    <div class="stat warn"><b id="queued">0</b><span data-i18n="labelQueued">待写入</span></div>
+    <div class="stat ok"><b id="written">0</b><span data-i18n="labelWritten">已写入</span></div>
+    <div class="stat"><b id="dup">0</b><span data-i18n="labelDup">已收过</span></div>
+    <div class="stat danger"><b id="junk">0</b><span data-i18n="labelJunk">被拦下</span></div>
+  </div>
+
+  <p class="sect" data-i18n="listTitle">最新 3 个视频</p>
+  <div id="list" class="list"></div>
+  <p class="note" id="listNote"></p>
+
+  <button id="reset" class="ghost" data-i18n="btnResetSession">清空本次采集</button>
 
   <button id="flush" disabled data-i18n="btnRetry">重试发送滞留内容</button>
-  <button id="clear" class="ghost" data-i18n="btnClear">清空暂存</button>
 
   <p class="hint tight" id="flushHint" data-i18n="hintFlush">这里只负责把滞留内容再发给 Obsidian 插件，不写卡片。写入白板由插件的「新采集的视频自动写入白板」或面板上的「立即写入」决定。</p>
 
