@@ -1482,7 +1482,7 @@ class VccSettingTab extends PluginSettingTab {
     const { containerEl } = this;
     containerEl.empty();
     UI_ZH = detectZhLocale();
-    containerEl.createEl('h2', { text: 'Social Favboard' });
+    containerEl.createEl('h2', { text: 'Social-favboard' });
 
     /* ---- 连接状态 ---- */
     containerEl.createEl('h3', { text: T('连接状态', 'Connection') });
@@ -2961,7 +2961,7 @@ module.exports = class VideoCardCollector extends Plugin {
     this.writeTimer = setTimeout(() => {
       this.writeChain = this.writeChain
         .then(() => this.flushQueue({ force: false }))
-        .catch((e) => console.error('[Social Favboard]', e));
+        .catch((e) => console.error('[Social-favboard]', e));
     }, 4000);
   }
 

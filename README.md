@@ -1,4 +1,4 @@
-<h1 align="center">Social Favboard · 收藏夹画板</h1>
+<h1 align="center">Social-favboard · 收藏夹画板</h1>
 
 <p align="center"><b>六个平台的收藏，铺成一张可以自由连线的 Obsidian 白板</b></p>
 
@@ -32,7 +32,7 @@
 
 **和视频转文字的知识库比，好在哪**
 
-|           | 一般的视频转文字知识库 | Social Favboard 收藏夹画板 |
+|           | 一般的视频转文字知识库 | Social-favboard 收藏夹画板 |
 | --------- | ----------- | --------------------- |
 | 存的是什么     | 视频的转写文字稿    | 视频的封面 + 文本信息「卡片」      |
 | 怎么找东西     | 读标题、搜关键词    | 扫一眼画面就认出来             |
@@ -147,7 +147,7 @@
 **插件**
 
 1. Obsidian 设置 → **第三方插件** → **浏览**
-2. 搜索 `Social Favboard` → 安装 → 启用
+2. 搜索 `Social-favboard` → 安装 → 启用
 3. 左侧栏出现胶片图标 🎞
 
 商店里的页面（装之前可以先看一眼）：[community.obsidian.md/plugins/social-favboard](https://community.obsidian.md/plugins/social-favboard)
@@ -155,8 +155,8 @@
 **扩展**
 
 1. 打开 Edge 加载项商店：[microsoftedge.microsoft.com/addons](https://microsoftedge.microsoft.com/addons)
-2. 搜索 `Social Favboard` → 获取 → 添加
-3. 点工具栏的拼图图标 🧩，把 **Social Favboard** 固定出来
+2. 搜索 `Social-favboard` → 获取 → 添加
+3. 点工具栏的拼图图标 🧩，把 **Social-favboard** 固定出来
 
 > **用 Chrome / Brave / Vivaldi？**
 > 微软商店的扩展只能在 Edge 里一键安装。这几个浏览器请走方式二的「扩展」部分，用同一份文件夹手动加载；插件仍然可以从商店装。
@@ -172,7 +172,7 @@
    ```
    Windows 下 `.obsidian` 是**隐藏文件夹**，建议在地址栏直接输路径。最终结构应该是 `.obsidian/plugins/social-favboard/main.js` 这样，**不要多套一层文件夹**。
 3. 重开 Obsidian → 设置 → **第三方插件** → 关闭「安全模式」
-4. 在「已安装插件」里找到 **Social Favboard**，打开开关
+4. 在「已安装插件」里找到 **Social-favboard**，打开开关
 
 #### 扩展
 
@@ -182,7 +182,7 @@
    - Chrome：`chrome://extensions`
 3. 打开「**开发者模式**」
 4. 点「**加载解压缩的扩展**」→ 选中刚解压的那个文件夹（**选文件夹本身，不是里面的文件**）
-5. 点工具栏的拼图图标 🧩，把 **Social Favboard** 固定出来
+5. 点工具栏的拼图图标 🧩，把 **Social-favboard** 固定出来
 
 > **找不到「开发者模式」开关？**  
 > Edge 新版把这个开关挪走了，位置不固定。最可靠的打开方式：  
@@ -198,7 +198,7 @@
 
 ### 最后一步：配置
 
-在 Obsidian 设置 → 第三方插件 → Social Favboard：
+在 Obsidian 设置 → 第三方插件 → Social-favboard：
 
 | 设置项        | 说明                                                                         |
 | ---------- | -------------------------------------------------------------------------- |

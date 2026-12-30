@@ -1,5 +1,5 @@
 {
-  "extensionName": { "message": "Social Favboard" },
+  "extensionName": { "message": "Social-favboard" },
   "extensionDescription": {
     "message": "Reads your Douyin, Bilibili, Xiaohongshu, YouTube, TikTok and X saves into an Obsidian board. No extra requests."
   },
@@ -88,12 +88,12 @@
     }
   },
 
-  "badgePaused": { "message": "Social Favboard · paused" },
+  "badgePaused": { "message": "Social-favboard · paused" },
   "badgePending": {
-    "message": "Social Favboard · $COUNT$ waiting to send",
+    "message": "Social-favboard · $COUNT$ waiting to send",
     "placeholders": {
       "count": { "content": "$1" }
     }
   },
-  "badgeActive": { "message": "Social Favboard · collecting" }
+  "badgeActive": { "message": "Social-favboard · collecting" }
 }

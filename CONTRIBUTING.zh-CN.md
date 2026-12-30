@@ -1,4 +1,4 @@
-# Social Favboard 贡献指南
+# Social-favboard 贡献指南
 
 **简体中文** | [English](CONTRIBUTING.md)
 

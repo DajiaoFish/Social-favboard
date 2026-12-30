@@ -1,4 +1,4 @@
-感谢你为 Social Favboard 贡献代码！Thanks for contributing!
+感谢你为 Social-favboard 贡献代码！Thanks for contributing!
 
 提交前请确认 / Before submitting, please confirm:
 

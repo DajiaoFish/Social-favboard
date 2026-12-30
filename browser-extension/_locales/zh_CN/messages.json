@@ -1,5 +1,5 @@
 {
-  "extensionName": { "message": "Social Favboard 收藏板" },
+  "extensionName": { "message": "Social-favboard 收藏板" },
   "extensionDescription": {
     "message": "在你自己的浏览器里读取抖音 / B站 / 小红书 / 油管 / TikTok / X 的喜欢与收藏，发送给 Obsidian 插件整理成白板。不额外请求任何平台接口。"
   },
@@ -88,12 +88,12 @@
     }
   },
 
-  "badgePaused": { "message": "Social Favboard · 已暂停" },
+  "badgePaused": { "message": "Social-favboard · 已暂停" },
   "badgePending": {
-    "message": "Social Favboard · 还有 $COUNT$ 条待发送",
+    "message": "Social-favboard · 还有 $COUNT$ 条待发送",
     "placeholders": {
       "count": { "content": "$1" }
     }
   },
-  "badgeActive": { "message": "Social Favboard · 正在收集" }
+  "badgeActive": { "message": "Social-favboard · 正在收集" }
 }

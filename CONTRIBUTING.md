@@ -1,4 +1,4 @@
-# Contributing to Social Favboard
+# Contributing to Social-favboard
 
 [中文指南](CONTRIBUTING.zh-CN.md) | **English**
 

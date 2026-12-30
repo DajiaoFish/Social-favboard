@@ -1,6 +1,6 @@
 # 现在可以从官方商店直接安装了
 
-Social Favboard 的两个部件都已上架官方平台，不用再手动解压、拷文件。
+Social-favboard 的两个部件都已上架官方平台，不用再手动解压、拷文件。
 
 ## 1. Obsidian 插件
 
@@ -9,12 +9,12 @@ Social Favboard 的两个部件都已上架官方平台，不用再手动解压�
 或者在 Obsidian 里直接装：
 
 ```
-设置 → 第三方插件 → 浏览 → 搜索 "Social Favboard" → 安装 → 启用
+设置 → 第三方插件 → 浏览 → 搜索 "Social-favboard" → 安装 → 启用
 ```
 
 ## 2. 浏览器扩展（Edge 加载项商店）
 
-打开 https://microsoftedge.microsoft.com/addons ，搜索 **Social Favboard**，点「获取」。
+打开 https://microsoftedge.microsoft.com/addons ，搜索 **Social-favboard**，点「获取」。
 
 > Chrome 商店暂未提交。Chrome / Brave / Vivaldi 用户请按主仓库 README 里的「手动加载」方式安装。
 
@@ -34,7 +34,7 @@ Social Favboard 的两个部件都已上架官方平台，不用再手动解压�
 
 # Now installable straight from the official stores
 
-Both halves of Social Favboard are listed on their official platforms. No more unzipping and copying files by hand.
+Both halves of Social-favboard are listed on their official platforms. No more unzipping and copying files by hand.
 
 ## 1. The Obsidian plugin
 
@@ -43,12 +43,12 @@ Online: https://community.obsidian.md/plugins/social-favboard
 Or from inside Obsidian:
 
 ```
-Settings → Community plugins → Browse → search "Social Favboard" → Install → Enable
+Settings → Community plugins → Browse → search "Social-favboard" → Install → Enable
 ```
 
 ## 2. The browser extension (Edge Add-ons)
 
-Open https://microsoftedge.microsoft.com/addons and search for **Social Favboard**, then click **Get**.
+Open https://microsoftedge.microsoft.com/addons and search for **Social-favboard**, then click **Get**.
 
 > Not on the Chrome Web Store yet. Chrome / Brave / Vivaldi users should follow the manual install steps in the main repository README.
 

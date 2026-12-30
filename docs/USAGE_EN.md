@@ -1,4 +1,4 @@
-# Social Favboard · Setup & Usage
+# Social-favboard · Setup & Usage
 
 Turn your YouTube / TikTok / X / Douyin / Bilibili / Xiaohongshu likes and bookmarks into cards on an Obsidian board — you do the sorting by dragging.
 
@@ -24,7 +24,7 @@ The plugin is already inside your vault (`.obsidian/plugins/social-favboard/`).
 
 1. Open Obsidian → Settings → Community plugins
 2. If prompted about Restricted mode, turn it off first
-3. Find **Social Favboard** under Installed plugins and toggle it on
+3. Find **Social-favboard** under Installed plugins and toggle it on
 
 Once enabled, a film-strip icon appears in the left sidebar; click it to open the collection panel. In settings, a green line like `Local receiver ready · 127.0.0.1:27123` means the port is up.
 

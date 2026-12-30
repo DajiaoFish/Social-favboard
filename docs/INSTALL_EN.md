@@ -1,4 +1,4 @@
-# Social Favboard Installation Guide (From Zero)
+# Social-favboard Installation Guide (From Zero)
 
 Step-by-step version: from downloading on GitHub to the first card appearing on your board, in four steps. No command line, no Node.js needed at any point.
 
@@ -9,13 +9,13 @@ Step-by-step version: from downloading on GitHub to the first card appearing on 
 ## Step 0: Download and unzip
 
 1. Open the project's GitHub page, click the green **Code** button → **Download ZIP**.
-2. The browser downloads an archive named something like `Social-Favboard-main.zip`.
+2. The browser downloads an archive named something like `Social-favboard-main.zip`.
 3. **Right-click → Extract all** (don't just preview it inside the archive tool — it must be extracted onto disk).
 
 After extraction you'll have a folder like this:
 
 ```
-Social-Favboard-main\          ← the extracted top folder
+Social-favboard-main\          ← the extracted top folder
 ├── browser-extension\         ← Part 1: browser extension (3 js files + manifest.json + popup, etc.)
 ├── social-favboard\           ← Part 2: Obsidian plugin (main.js + manifest.json + styles.css)
 ├── README.md
@@ -57,7 +57,7 @@ A browser extension doesn't work by "copying files somewhere" — the browser **
 **Move or copy** the whole `browser-extension` folder to a directory you won't delete or rename, for example:
 
 ```
-D:\Softwares\Social-Favboard\browser-extension
+D:\Softwares\Social-favboard\browser-extension
 ```
 
 > ⚠️ Don't leave it in the Downloads folder, and don't delete it later on a whim. The extension **runs by directly referencing this folder** — delete or rename the folder and the extension breaks. This is the most common beginner mistake.
@@ -74,7 +74,7 @@ D:\Softwares\Social-Favboard\browser-extension
    It's the one inside the extracted top folder, next to `social-favboard`:
 
    ```
-   Social-Favboard-main\           ← extracted top folder (don't select this)
+   Social-favboard-main\           ← extracted top folder (don't select this)
    ├── browser-extension\          ← ✅ select this; inside you'll see manifest.json, content.js, popup.html
    ├── social-favboard\            ← ❌ don't select — this is the Obsidian plugin
    ├── README.md
@@ -83,11 +83,11 @@ D:\Softwares\Social-Favboard\browser-extension
 
    Select the folder and click "Select folder" — installed. **Don't double-click in and pick `manifest.json`** — that's the Firefox way; on Chromium browsers selecting the file gives a "manifest not found" error.
 
-Once installed, a card appears in the list: **Social Favboard**.
+Once installed, a card appears in the list: **Social-favboard**.
 
 ### 1.3 Pin it to the toolbar (Chromium browsers)
 
-Click the **puzzle-piece icon** (top right) → find Social Favboard → click the **pin** next to it. The icon now lives on the toolbar, so you can click it anytime to see the status panel.
+Click the **puzzle-piece icon** (top right) → find Social-favboard → click the **pin** next to it. The icon now lives on the toolbar, so you can click it anytime to see the status panel.
 
 Firefox doesn't need pinning — the icon shows next to the address bar by default; if not, find the extension in `about:addons`.
 
@@ -125,7 +125,7 @@ After loading, Firefox asks for permissions, including "Access your data for 127
 
 To verify: click the extension icon and check the **"Local port"** row — it should show `127.0.0.1:27123`; a `—` means not connected.
 
-> If permissions were denied, fix it here: `about:addons` → Social Favboard → **Permissions** tab → check the missing items. Temporarily loaded extensions must be re-authorized on every reload.
+> If permissions were denied, fix it here: `about:addons` → Social-favboard → **Permissions** tab → check the missing items. Temporarily loaded extensions must be re-authorized on every reload.
 
 ### Distributing to others (permanent install)
 
@@ -183,13 +183,13 @@ Copy the entire extracted **`social-favboard` folder** into that `plugins` direc
 
 1. Open Obsidian → Settings (gear, bottom-left) → **Community plugins**.
 2. If prompted about Restricted mode, click **Turn off Restricted mode and enable plugins**.
-3. Find **Social Favboard** under Installed plugins and toggle it on.
+3. Find **Social-favboard** under Installed plugins and toggle it on.
 
 ---
 
 ## Step 3: First-time configuration (once only)
 
-In Obsidian: **Settings → Social Favboard**, going top to bottom:
+In Obsidian: **Settings → Social-favboard**, going top to bottom:
 
 | Setting | Suggestion |
 |---|---|

@@ -1,6 +1,6 @@
 # Privacy Policy / 隐私政策
 
-**Social Favboard browser extension**
+**Social-favboard browser extension**
 
 Last updated / 最后更新：2026-12-03
 
@@ -10,7 +10,7 @@ Last updated / 最后更新：2026-12-03
 
 ### Summary
 
-Social Favboard reads the videos and posts you have already saved on YouTube, TikTok, X, Douyin, Bilibili or Xiaohongshu and hands that list to an Obsidian plugin running on your own computer. Everything happens on your device. There is no server, no account, no analytics, and no upload.
+Social-favboard reads the videos and posts you have already saved on YouTube, TikTok, X, Douyin, Bilibili or Xiaohongshu and hands that list to an Obsidian plugin running on your own computer. Everything happens on your device. There is no server, no account, no analytics, and no upload.
 
 ### 1. What this extension is
 
@@ -95,7 +95,7 @@ https://github.com/DajiaoFish/Social-favboard/issues
 
 ### 概述
 
-Social Favboard 读取你在油管、TikTok、X、抖音、B站或小红书上已经收藏的视频与帖子，把这份列表交给运行在你自己电脑上的 Obsidian 插件。整个过程都在你的设备上完成，没有服务器、没有账号、没有统计，也不上传。
+Social-favboard 读取你在油管、TikTok、X、抖音、B站或小红书上已经收藏的视频与帖子，把这份列表交给运行在你自己电脑上的 Obsidian 插件。整个过程都在你的设备上完成，没有服务器、没有账号、没有统计，也不上传。
 
 ### 1. 这是什么
 

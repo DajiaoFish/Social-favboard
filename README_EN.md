@@ -1,4 +1,4 @@
-<h1 align="center">Social Favboard · Favorites Board</h1>
+<h1 align="center">Social-favboard · Favorites Board</h1>
 
 <p align="center"><b>Six platforms' saves, laid out on one Obsidian canvas you can connect freely</b></p>
 
@@ -32,7 +32,7 @@ If you would rather not sort anything by hand, the plugin groups cards by keywor
 
 **How it compares to a video-to-text knowledge base**
 
-|  | A typical video-to-text knowledge base | Social Favboard board |
+|  | A typical video-to-text knowledge base | Social-favboard board |
 | --- | --- | --- |
 | What gets stored | The transcript | A card: cover + text metadata |
 | Retrieval | Read titles, search keywords | Recognize the image at a glance |
@@ -148,7 +148,7 @@ Both halves are listed now — two clicks each, no code involved.
 **Plugin**
 
 1. Obsidian → Settings → **Community plugins** → **Browse**
-2. Search for `Social Favboard` → Install → Enable
+2. Search for `Social-favboard` → Install → Enable
 3. A film-strip icon 🎞 appears in the left sidebar
 
 The listing page, if you want a look first: [community.obsidian.md/plugins/social-favboard](https://community.obsidian.md/plugins/social-favboard)
@@ -156,8 +156,8 @@ The listing page, if you want a look first: [community.obsidian.md/plugins/socia
 **Extension**
 
 1. Open the Edge Add-ons store: [microsoftedge.microsoft.com/addons](https://microsoftedge.microsoft.com/addons)
-2. Search for `Social Favboard` → Get → Add
-3. Click the puzzle-piece icon 🧩 in the toolbar and pin **Social Favboard**
+2. Search for `Social-favboard` → Get → Add
+3. Click the puzzle-piece icon 🧩 in the toolbar and pin **Social-favboard**
 
 > **On Chrome / Brave / Vivaldi?**
 > The Microsoft store only installs into Edge. Use the extension steps under Option 2 instead — same package, loaded manually. The plugin can still come from the store.
@@ -173,7 +173,7 @@ The listing page, if you want a look first: [community.obsidian.md/plugins/socia
    ```
    On Windows `.obsidian` is a **hidden folder** — typing the path into the address bar works best. The final structure should be `.obsidian/plugins/social-favboard/main.js` — **don't nest an extra folder level**.
 3. Restart Obsidian → Settings → **Community plugins** → turn off Restricted mode
-4. Find **Social Favboard** under Installed plugins and toggle it on
+4. Find **Social-favboard** under Installed plugins and toggle it on
 
 #### Extension
 
@@ -183,7 +183,7 @@ The listing page, if you want a look first: [community.obsidian.md/plugins/socia
    - Chrome: `chrome://extensions`
 3. Turn on **Developer mode**
 4. Click **Load unpacked** → select the folder you just unzipped (**the folder itself, not the files inside**)
-5. Click the puzzle-piece icon 🧩 in the toolbar and pin **Social Favboard**
+5. Click the puzzle-piece icon 🧩 in the toolbar and pin **Social-favboard**
 
 > **Can't find the Developer mode toggle?**
 > Recent Edge versions moved it around. The most reliable way:
@@ -199,7 +199,7 @@ The listing page, if you want a look first: [community.obsidian.md/plugins/socia
 
 ### Last step: configure
 
-In Obsidian: Settings → Community plugins → Social Favboard:
+In Obsidian: Settings → Community plugins → Social-favboard:
 
 | Setting | Notes |
 |---|---|

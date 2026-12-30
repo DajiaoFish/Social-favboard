@@ -1,6 +1,6 @@
 ---
 name: social-favboard-Librarian
-description: "收藏夹画板整理员（social-favboard-Librarian）：分类整理小红书收藏的视频，小红书等社交平台的收藏和喜欢被导入到 obsidian 一张草稿白板里面，整理 Obsidian 草稿白板里由 Social Favboard 插件写入的收藏视频卡片，按用户自定义的体/面/线/点这种父子级概念做语义归类，并在草稿白板内排成横向树杈。只在草稿白板内工作，不修改用户已经整理好的最终白板。"
+description: "收藏夹画板整理员（social-favboard-Librarian）：分类整理小红书收藏的视频，小红书等社交平台的收藏和喜欢被导入到 obsidian 一张草稿白板里面，整理 Obsidian 草稿白板里由 Social-favboard 插件写入的收藏视频卡片，按用户自定义的体/面/线/点这种父子级概念做语义归类，并在草稿白板内排成横向树杈。只在草稿白板内工作，不修改用户已经整理好的最终白板。"
 ---
 
 # 收藏夹画板整理员（social-favboard-Librarian）
