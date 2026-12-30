@@ -12,9 +12,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/DajiaoFish/Social-favboard/releases/latest"><img src="https://img.shields.io/github/v/release/DajiaoFish/Social-favboard?label=release&color=blue" alt="release"></a>
-  <img src="https://img.shields.io/badge/platforms-6-informational" alt="platforms">
-  <img src="https://img.shields.io/github/stars/DajiaoFish/Social-favboard?label=stars&color=yellow" alt="stars">
+  <a href="https://github.com/DajiaoFish/Social-favboard/releases/latest"><img src="https://img.shields.io/github/v/release/DajiaoFish/Social-favboard?label=release&color=e05d44" alt="release"></a>
+  <img src="https://img.shields.io/badge/platforms-6-dfb317" alt="platforms">
+  <img src="https://img.shields.io/badge/Obsidian-Plugin-8A2BE2?logo=obsidian&logoColor=white" alt="Obsidian plugin">
+  <img src="https://img.shields.io/badge/Extension-Manifest%20V3-4CAF50?logo=googlechrome&logoColor=white" alt="browser extension">
+  <img src="https://img.shields.io/github/stars/DajiaoFish/Social-favboard?label=stars&color=fe7d37" alt="stars">
   <img src="https://img.shields.io/github/license/DajiaoFish/Social-favboard?label=license&color=lightgrey" alt="license">
 </p>
 
